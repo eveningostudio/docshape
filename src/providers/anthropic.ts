@@ -143,7 +143,8 @@ function isSchemaTooComplex(error: unknown): boolean {
 }
 
 function schemaInPrompt(schema: Record<string, unknown>): string {
-  return `Reply with only a JSON object that matches this JSON Schema, with no text before or after it:
+  return `Reply with only a JSON object that matches this JSON Schema, with no text before or after it.
+Write every value as a JSON literal, already cleaned up: no code, expressions, function calls or comments.
 <schema>
 ${JSON.stringify(schema)}
 </schema>`;
