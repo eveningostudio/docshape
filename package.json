@@ -1,0 +1,61 @@
+{
+  "name": "docshape",
+  "version": "0.0.0",
+  "description": "Turn invoices, delivery notes, receipts and quotes (PDF or image) into typed data validated by a Zod schema, using an LLM. Library and CLI.",
+  "keywords": [
+    "zod",
+    "llm",
+    "document-extraction",
+    "invoice",
+    "pdf",
+    "ocr",
+    "structured-output",
+    "claude",
+    "anthropic",
+    "fattura-elettronica"
+  ],
+  "license": "MIT",
+  "author": "Marian Totolici",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "docshape": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --type-aware",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check:package": "publint --strict && attw --pack . --profile esm-only"
+  },
+  "peerDependencies": {
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}
