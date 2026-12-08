@@ -257,7 +257,7 @@ Default effort, run on 2026-12-08 (full reports:
 
 | Model              | Valid | All fields correct | Field accuracy | Repairs | Cost (13 docs) | Median time |
 | ------------------ | ----: | -----------------: | -------------: | ------: | -------------: | ----------: |
-| `claude-opus-5-5`  | 13/13 |              13/13 | 100% (595/595) |       0 |          $0.47 |       5.9 s |
+| `claude-opus-5-5`  | 13/13 |              13/13 | 100% (595/595) |       0 |          $0.47 |       6.3 s |
 | `claude-haiku-5-5` | 13/13 |              13/13 | 100% (595/595) |       0 |         $0.015 |       4.9 s |
 
 Haiku 5.5's first run
@@ -267,7 +267,7 @@ it left the codice fiscale empty where an invoice prints one number as
 "P.IVA / C.F.", skipped a printed split-payment note, and wrote `0` for an
 empty discount column. Three field descriptions were made more precise
 (`taxCode`, `notes`, `discountPercent`) and the second run had no misses.
-The Opus 5.5 run above predates that change.
+Opus 5.5 was run again with the new descriptions and stayed at 100%.
 
 Read this as "the pipeline works end to end", not as a promise about your
 documents:
