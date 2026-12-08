@@ -2,3 +2,4 @@ dist
 coverage
 package-lock.json
 eval/
+test/fixtures/recordings/
