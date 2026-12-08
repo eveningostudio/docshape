@@ -1,0 +1,312 @@
+{
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "startedAt": "2026-12-08T09:55:55.895Z",
+  "cases": [
+    {
+      "id": "invoice-it-basic",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 62,
+        "matched": 62,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6577,
+        "outputTokens": 1500,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001408,
+      "durationMs": 6484
+    },
+    {
+      "id": "invoice-it-professional",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 56,
+        "matched": 55,
+        "mismatches": [
+          {
+            "path": "buyer.taxCode",
+            "expected": "12345678903",
+            "actual": null
+          }
+        ]
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6563,
+        "outputTokens": 1826,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001569,
+      "durationMs": 7313
+    },
+    {
+      "id": "invoice-it-split-payment",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 66,
+        "matched": 64,
+        "mismatches": [
+          {
+            "path": "seller.taxCode",
+            "expected": "05561370155",
+            "actual": null
+          },
+          {
+            "path": "notes",
+            "expected": "Scissione dei pagamenti - art. 17-ter DPR 633/72",
+            "actual": null
+          }
+        ]
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6633,
+        "outputTokens": 1740,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001533,
+      "durationMs": 7138
+    },
+    {
+      "id": "invoice-it-forfettario",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 55,
+        "matched": 52,
+        "mismatches": [
+          {
+            "path": "buyer.taxCode",
+            "expected": "01234567897",
+            "actual": null
+          },
+          {
+            "path": "lines[0].discountPercent",
+            "expected": null,
+            "actual": 0
+          },
+          {
+            "path": "lines[1].discountPercent",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6636,
+        "outputTokens": 1647,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001487,
+      "durationMs": 5969
+    },
+    {
+      "id": "invoice-it-scan",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 53,
+        "matched": 53,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 7459,
+        "outputTokens": 1617,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001554,
+      "durationMs": 6720
+    },
+    {
+      "id": "invoice-de-reverse-charge",
+      "schema": "invoice",
+      "ok": true,
+      "score": {
+        "total": 47,
+        "matched": 47,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5633,
+        "outputTokens": 1495,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001311,
+      "durationMs": 5676
+    },
+    {
+      "id": "invoice-en-reverse-charge",
+      "schema": "invoice",
+      "ok": true,
+      "score": {
+        "total": 47,
+        "matched": 45,
+        "mismatches": [
+          {
+            "path": "lines[0].discountPercent",
+            "expected": null,
+            "actual": 0
+          },
+          {
+            "path": "lines[1].discountPercent",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5566,
+        "outputTokens": 1205,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001159,
+      "durationMs": 4289
+    },
+    {
+      "id": "credit-note-fr",
+      "schema": "invoice",
+      "ok": true,
+      "score": {
+        "total": 38,
+        "matched": 38,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5460,
+        "outputTokens": 1013,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001053,
+      "durationMs": 3981
+    },
+    {
+      "id": "ddt-own-transport",
+      "schema": "delivery-note",
+      "ok": true,
+      "score": {
+        "total": 43,
+        "matched": 43,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5849,
+        "outputTokens": 972,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001071,
+      "durationMs": 4725
+    },
+    {
+      "id": "ddt-carrier",
+      "schema": "delivery-note",
+      "ok": true,
+      "score": {
+        "total": 39,
+        "matched": 39,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5829,
+        "outputTokens": 896,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001031,
+      "durationMs": 4523
+    },
+    {
+      "id": "receipt-photo",
+      "schema": "receipt",
+      "ok": true,
+      "score": {
+        "total": 19,
+        "matched": 19,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 2620,
+        "outputTokens": 812,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.000668,
+      "durationMs": 4419
+    },
+    {
+      "id": "receipt-text",
+      "schema": "receipt",
+      "ok": true,
+      "score": {
+        "total": 19,
+        "matched": 19,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 2307,
+        "outputTokens": 682,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.000572,
+      "durationMs": 4341
+    },
+    {
+      "id": "quote-it",
+      "schema": "quote",
+      "ok": true,
+      "score": {
+        "total": 51,
+        "matched": 51,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6063,
+        "outputTokens": 1192,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.001202,
+      "durationMs": 5247
+    }
+  ],
+  "summary": {
+    "documents": 13,
+    "validDocuments": 13,
+    "perfectDocuments": 9,
+    "fieldAccuracy": 0.9865546218487395,
+    "totalCostUsd": 0.015618,
+    "medianDurationMs": 5247,
+    "usage": {
+      "inputTokens": 73195,
+      "outputTokens": 16597,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  }
+}

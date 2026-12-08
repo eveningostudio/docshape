@@ -251,12 +251,21 @@ mismatch.
 
 ### Results
 
-Claude Opus 5.5, default effort, run on 2026-12-08
-([full report](eval/results/2026-12-08-claude-opus-5-5.json)):
+Default effort, run on 2026-12-08 (full reports:
+[Opus 5.5](eval/results/2026-12-08-claude-opus-5-5.json),
+[Haiku 5.5](eval/results/2026-12-08-claude-haiku-5-5.json)):
 
-| Documents | Valid | All fields correct | Field accuracy | Repairs |  Cost | Median time |
-| --------: | ----: | -----------------: | -------------: | ------: | ----: | ----------: |
-|        13 |    13 |                 13 | 100% (595/595) |       0 | $0.47 |       5.9 s |
+| Model              | Valid | All fields correct |  Field accuracy | Repairs | Cost (13 docs) | Median time |
+| ------------------ | ----: | -----------------: | --------------: | ------: | -------------: | ----------: |
+| `claude-opus-5-5`  | 13/13 |              13/13 |  100% (595/595) |       0 |          $0.47 |       5.9 s |
+| `claude-haiku-5-5` | 13/13 |               9/13 | 98.7% (587/595) |       0 |         $0.016 |       5.2 s |
+
+Haiku 5.5 got every amount, date, VAT number and IBAN right. Its eight
+misses: a codice fiscale left empty where the invoice prints one number as
+"P.IVA / C.F." (three times), a printed note skipped, and `0` instead of
+`null` for an empty discount column (four lines). For DDTs, receipts and
+documents where those fields don't matter it is a 30× cheaper option; check
+it on your own documents first.
 
 Read this as "the pipeline works end to end", not as a promise about your
 documents:
@@ -271,7 +280,7 @@ documents:
   printed. The prompt was fixed and the set was run again. A prompt tuned
   on the same 13 documents it is measured on will look better here than on
   new ones.
-- Other models have not been measured yet.
+- Sonnet 5.5 and other providers have not been measured yet.
 
 ## Costs
 
@@ -291,9 +300,8 @@ Measured on the eval set with Opus 5.5: a one-page invoice uses about
 5,500–7,500 input tokens (the page, the prompt and the schema) and 400–1,150
 output tokens, and costs $0.03–0.05. A receipt costs about $0.015. The whole
 13-document run cost $0.47. A repair turn roughly doubles the cost of that
-document. On Haiku 5.5 the same tokens would cost about a tenth of a cent
-per page; that is arithmetic, not a measured run, and Haiku's accuracy on
-this set is unknown.
+document. On Haiku 5.5 an invoice cost about $0.0015 and a
+receipt under a tenth of a cent; the whole run cost $0.016.
 
 For OpenAI-compatible providers, pass `pricing` to `openaiCompatible` to get
 `costUsd`; without it the field is `undefined`.
@@ -348,7 +356,7 @@ The suite runs offline, with no API key:
 
 ## Roadmap
 
-- Eval results for Sonnet 5.5 and Haiku 5.5, and a harder set (real scans, multi-page documents)
+- Eval results for Sonnet 5.5, and a harder set (real scans, multi-page documents)
 - Batch mode on the Message Batches API (half price, for nightly jobs)
 - Use [zod-italia](https://github.com/eveningostudio/zod-italia) for Italian identifiers
 - A recorded demo of a real extraction
