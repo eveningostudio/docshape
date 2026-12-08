@@ -255,24 +255,29 @@ Default effort, run on 2026-12-08 (full reports:
 [Opus 5.5](eval/results/2026-12-08-claude-opus-5-5.json),
 [Haiku 5.5](eval/results/2026-12-08-claude-haiku-5-5.json)):
 
-| Model              | Valid | All fields correct |  Field accuracy | Repairs | Cost (13 docs) | Median time |
-| ------------------ | ----: | -----------------: | --------------: | ------: | -------------: | ----------: |
-| `claude-opus-5-5`  | 13/13 |              13/13 |  100% (595/595) |       0 |          $0.47 |       5.9 s |
-| `claude-haiku-5-5` | 13/13 |               9/13 | 98.7% (587/595) |       0 |         $0.016 |       5.2 s |
+| Model              | Valid | All fields correct | Field accuracy | Repairs | Cost (13 docs) | Median time |
+| ------------------ | ----: | -----------------: | -------------: | ------: | -------------: | ----------: |
+| `claude-opus-5-5`  | 13/13 |              13/13 | 100% (595/595) |       0 |          $0.47 |       5.9 s |
+| `claude-haiku-5-5` | 13/13 |              13/13 | 100% (595/595) |       0 |         $0.015 |       4.9 s |
 
-Haiku 5.5 got every amount, date, VAT number and IBAN right. Its eight
-misses: a codice fiscale left empty where the invoice prints one number as
-"P.IVA / C.F." (three times), a printed note skipped, and `0` instead of
-`null` for an empty discount column (four lines). For DDTs, receipts and
-documents where those fields don't matter it is a 30× cheaper option; check
-it on your own documents first.
+Haiku 5.5's first run
+([report](eval/results/2026-12-08-claude-haiku-5-5-before-descriptions.json))
+scored 98.7% (587/595). Every amount, date, VAT number and IBAN was right;
+it left the codice fiscale empty where an invoice prints one number as
+"P.IVA / C.F.", skipped a printed split-payment note, and wrote `0` for an
+empty discount column. Three field descriptions were made more precise
+(`taxCode`, `notes`, `discountPercent`) and the second run had no misses.
+The Opus 5.5 run above predates that change.
 
 Read this as "the pipeline works end to end", not as a promise about your
 documents:
 
 - The documents are synthetic and clean. Even the scan and the photo are far
   easier than a crumpled receipt or a fax.
-- The first run on this set found six wrong fields. Three were mistakes in
+- Both the prompt and the field descriptions were adjusted after runs on
+  these same documents (details above and below), so the scores are
+  optimistic.
+- The first Opus 5.5 run found six wrong fields. Three were mistakes in
   the expected values (a note that is printed on the invoice, an email that
   isn't). The other three came from the prompt, which told the model to
   remove spaces from identifiers; it also removed them from a document
@@ -301,7 +306,7 @@ Measured on the eval set with Opus 5.5: a one-page invoice uses about
 output tokens, and costs $0.03–0.05. A receipt costs about $0.015. The whole
 13-document run cost $0.47. A repair turn roughly doubles the cost of that
 document. On Haiku 5.5 an invoice cost about $0.0015 and a
-receipt under a tenth of a cent; the whole run cost $0.016.
+receipt under a tenth of a cent; the whole run cost $0.015.
 
 For OpenAI-compatible providers, pass `pricing` to `openaiCompatible` to get
 `costUsd`; without it the field is `undefined`.
