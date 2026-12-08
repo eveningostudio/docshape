@@ -91,6 +91,8 @@ describe('extract', () => {
     expect(failed.issues[0]?.path).toEqual(['total']);
     expect(failed.lastOutput).toEqual({ number: 'A', total: -1 });
     expect(failed.usage?.inputTokens).toBe(2000);
+    expect(failed.message).toMatch(/after 2 attempt\(s\):\n.*at total/s);
+    expect(failed.message).not.toContain('corrected JSON');
   });
 
   test('lastOutput falls back to the raw text when it is not JSON', async () => {

@@ -13,6 +13,7 @@ import { DEFAULT_MAX_BYTES, loadDocument } from './input.js';
 import {
   buildInstructions,
   buildRepairFeedback,
+  describeIssues,
   SYSTEM_PROMPT,
 } from './prompt.js';
 import {
@@ -174,7 +175,7 @@ export async function extract<S extends z.ZodType>(
     }
     throw new ValidationFailedError(
       failures,
-      `The output did not match the schema after ${failures.length} attempt(s):\n${buildRepairFeedback(failures.at(-1)!)}`,
+      `The output did not match the schema after ${failures.length} attempt(s):\n${describeIssues(failures.at(-1)!)}`,
     );
   } catch (error) {
     const wrapped = isExtractionError(error)

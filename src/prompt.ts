@@ -25,14 +25,17 @@ export function buildInstructions(
 }
 
 /** Feedback sent back to the model when its output fails validation. */
+/** The validation problems of one attempt, as readable lines. */
+export function describeIssues(attempt: FailedAttempt): string {
+  return attempt.issues.length > 0
+    ? z.prettifyError(new z.ZodError([...attempt.issues]))
+    : 'Unknown problem.';
+}
+
 export function buildRepairFeedback(attempt: FailedAttempt): string {
-  const problems =
-    attempt.issues.length > 0
-      ? z.prettifyError(new z.ZodError([...attempt.issues]))
-      : 'Unknown problem.';
   return `Your output failed validation:
 
-${problems}
+${describeIssues(attempt)}
 
 Check these values against the document again and return the complete corrected JSON.
 If the document itself is inconsistent, report the values exactly as printed.`;
