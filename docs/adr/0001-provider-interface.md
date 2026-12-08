@@ -22,8 +22,8 @@ The core talks to models only through `Provider` (in `src/types.ts`):
 Each provider keeps its own message history, so it can echo its previous answer in whatever form
 its API needs (Claude needs the assistant content blocks unchanged, thinking included).
 
-Providers live in separate entry points (`docshape/anthropic`, `docshape/openai`). Their SDKs
-are optional peer dependencies. `extract` without a provider imports `docshape/anthropic` lazily,
+Providers live in separate entry points (`@eveningostudio/docshape/anthropic`, `@eveningostudio/docshape/openai`). Their SDKs
+are optional peer dependencies. `extract` without a provider imports `@eveningostudio/docshape/anthropic` lazily,
 so code that passes its own provider never loads `@anthropic-ai/sdk`.
 
 ## Consequences

@@ -5,7 +5,11 @@
  *   node examples/custom-schema.ts eval/documents/invoice-it-basic.pdf
  */
 import * as z from 'zod';
-import { checkTotals, invoiceObject, safeExtract } from 'docshape';
+import {
+  checkTotals,
+  invoiceObject,
+  safeExtract,
+} from '@eveningostudio/docshape';
 
 const purchaseInvoice = invoiceObject
   .extend({

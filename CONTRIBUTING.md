@@ -23,7 +23,7 @@ npm run build
 npm run check:package   # publint + Are The Types Wrong
 ```
 
-Tests never call a real LLM. Use the `fakeProvider` from `docshape/testing` for logic, and a
+Tests never call a real LLM. Use the `fakeProvider` from `@eveningostudio/docshape/testing` for logic, and a
 scripted `fetch` (see `src/providers/anthropic.test.ts`) for provider request/response mapping.
 
 ## Calls that cost money
@@ -56,7 +56,7 @@ its ground truth there, regenerate and commit the document, the expected JSON an
 npm can only configure a trusted publisher for a package that already exists, so the very first
 version is published manually:
 
-1. `npm login`, then `npm publish` from a clean checkout of the release tag (`prepack` builds
+1. `npm login`, then `npm publish` (the package is scoped; `publishConfig.access` makes it public) from a clean checkout of the release tag (`prepack` builds
    `dist/` first).
 2. On npmjs.com, package settings → **Trusted Publisher** → GitHub Actions: repository
    `docshape`, workflow `publish.yml`, environment `npm`.

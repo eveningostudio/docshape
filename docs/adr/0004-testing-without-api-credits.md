@@ -13,7 +13,7 @@ format or in how responses are read.
 Four levels, none of which calls a model in CI:
 
 1. **Core logic** (repairs, errors, usage, CLI) is tested with `fakeProvider`, which replays
-   scripted turns. It is exported as `docshape/testing` for users' own tests.
+   scripted turns. It is exported as `@eveningostudio/docshape/testing` for users' own tests.
 2. **Providers** are tested through the real SDK clients with an injected `fetch` that returns
    documented response bodies and records each request. The tests assert the exact request
    (document blocks, schema, effort, beta headers) and the mapping of every stop reason and HTTP

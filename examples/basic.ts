@@ -3,7 +3,7 @@
  *
  *   ANTHROPIC_API_KEY=... node examples/basic.ts eval/documents/invoice-it-basic.pdf
  */
-import { extract, italianInvoiceSchema } from 'docshape';
+import { extract, italianInvoiceSchema } from '@eveningostudio/docshape';
 
 const file = process.argv[2] ?? 'eval/documents/invoice-it-basic.pdf';
 const { data, attempts, usage, costUsd } = await extract(

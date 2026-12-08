@@ -6,8 +6,11 @@
  */
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { createExtractor, italianInvoiceSchema } from 'docshape';
-import { anthropic } from 'docshape/anthropic';
+import {
+  createExtractor,
+  italianInvoiceSchema,
+} from '@eveningostudio/docshape';
+import { anthropic } from '@eveningostudio/docshape/anthropic';
 
 const folder = process.argv[2] ?? 'eval/documents';
 const extractor = createExtractor({ provider: anthropic({ effort: 'low' }) });

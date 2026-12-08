@@ -32,7 +32,7 @@ not a captured model answer; see [Accuracy](#accuracy)._
 ## Install
 
 ```bash
-npm install docshape zod @anthropic-ai/sdk
+npm install @eveningostudio/docshape zod @anthropic-ai/sdk
 ```
 
 `zod` is a peer dependency. The provider SDKs are optional peers: install
@@ -48,7 +48,7 @@ ANTHROPIC_API_KEY=...
 ## Quick start
 
 ```ts
-import { extract, italianInvoiceSchema } from 'docshape';
+import { extract, italianInvoiceSchema } from '@eveningostudio/docshape';
 
 const { data, attempts, costUsd } = await extract(
   'fattura-17.pdf',
@@ -72,7 +72,7 @@ the file's bytes, not its extension.
 ### Handle failures without try/catch
 
 ```ts
-import { safeExtract, invoiceSchema } from 'docshape';
+import { safeExtract, invoiceSchema } from '@eveningostudio/docshape';
 
 const result = await safeExtract(file, invoiceSchema);
 if (result.ok) {
@@ -98,8 +98,8 @@ happened, so failed calls still show up in your cost tracking.
 ### Shared defaults
 
 ```ts
-import { createExtractor } from 'docshape';
-import { anthropic } from 'docshape/anthropic';
+import { createExtractor } from '@eveningostudio/docshape';
+import { anthropic } from '@eveningostudio/docshape/anthropic';
 
 const extractor = createExtractor({
   provider: anthropic({ model: 'claude-haiku-5-5', effort: 'low' }),
@@ -111,6 +111,10 @@ await extractor.extract(file, receiptSchema);
 ## CLI
 
 ![docshape CLI: listing schemas and extracting two invoices](docs/images/cli.svg)
+
+The package installs a `docshape` command. In a project that has it as a
+dependency, run it with `npx docshape`; without installing, use
+`npx @eveningostudio/docshape`.
 
 ```bash
 npx docshape schemas                       # list bundled schemas
@@ -129,22 +133,22 @@ about a quarter of a cent together.
 
 ## Providers
 
-| Provider                                    | Import                             | Notes                                                                              |
-| ------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------- |
-| Claude API (default)                        | `docshape/anthropic`               | Native PDF and image input, structured outputs, server-side refusal fallback       |
-| Claude on Amazon Bedrock / Google Vertex AI | `docshape/anthropic` with `client` | Pass an `AnthropicBedrockMantle` or `AnthropicVertex` client; EU regions available |
-| OpenAI, Mistral, Groq, …                    | `docshape/openai`                  | Any API that speaks Chat Completions with `json_schema` response format            |
-| Ollama, LM Studio, vLLM (local)             | `docshape/openai` with `baseURL`   | Documents never leave your machine                                                 |
+| Provider                                    | Import                                             | Notes                                                                              |
+| ------------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Claude API (default)                        | `@eveningostudio/docshape/anthropic`               | Native PDF and image input, structured outputs, server-side refusal fallback       |
+| Claude on Amazon Bedrock / Google Vertex AI | `@eveningostudio/docshape/anthropic` with `client` | Pass an `AnthropicBedrockMantle` or `AnthropicVertex` client; EU regions available |
+| OpenAI, Mistral, Groq, …                    | `@eveningostudio/docshape/openai`                  | Any API that speaks Chat Completions with `json_schema` response format            |
+| Ollama, LM Studio, vLLM (local)             | `@eveningostudio/docshape/openai` with `baseURL`   | Documents never leave your machine                                                 |
 
 ```ts
-import { anthropic } from 'docshape/anthropic';
+import { anthropic } from '@eveningostudio/docshape/anthropic';
 
 anthropic(); // claude-opus-5-5, effort as the model default
 anthropic({ model: 'claude-sonnet-5-5', effort: 'low', maxTokens: 8000 });
 ```
 
 ```ts
-import { openaiCompatible } from 'docshape/openai';
+import { openaiCompatible } from '@eveningostudio/docshape/openai';
 
 const local = openaiCompatible({
   baseURL: 'http://localhost:11434/v1',
@@ -181,7 +185,7 @@ Extend a bundled schema and keep its rules:
 
 ```ts
 import * as z from 'zod';
-import { checkTotals, invoiceObject } from 'docshape';
+import { checkTotals, invoiceObject } from '@eveningostudio/docshape';
 
 const purchaseInvoice = invoiceObject
   .extend({
@@ -367,7 +371,7 @@ npm test
 
 The suite runs offline, with no API key:
 
-- A fake provider (`docshape/testing`) scripts replies, refusals, truncations
+- A fake provider (`@eveningostudio/docshape/testing`) scripts replies, refusals, truncations
   and errors, for testing your own code that uses docshape.
 - The real Anthropic and OpenAI SDK clients run against a scripted `fetch`,
   so request building and response mapping are tested through the actual

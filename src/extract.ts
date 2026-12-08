@@ -25,7 +25,7 @@ import {
 } from './types.js';
 
 export interface ExtractOptions {
-  /** LLM provider. Defaults to `anthropic()` from `docshape/anthropic`. */
+  /** LLM provider. Defaults to `anthropic()` from `@eveningostudio/docshape/anthropic`. */
   provider?: Provider | undefined;
   /** Repair turns after a validation failure (0 disables repairs). Default 1. */
   maxRepairs?: number | undefined;

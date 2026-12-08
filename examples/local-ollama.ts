@@ -6,8 +6,8 @@
  *
  * Needs the optional dependency `openai` (and `unpdf` for PDFs in text mode).
  */
-import { extract, receiptSchema } from 'docshape';
-import { openaiCompatible } from 'docshape/openai';
+import { extract, receiptSchema } from '@eveningostudio/docshape';
+import { openaiCompatible } from '@eveningostudio/docshape/openai';
 
 const local = openaiCompatible({
   name: 'ollama',

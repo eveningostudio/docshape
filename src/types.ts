@@ -75,8 +75,8 @@ export interface ProviderSession {
 
 /**
  * The only contract between docshape's core and an LLM. The core never imports
- * an SDK: providers live in their own entry points (`docshape/anthropic`,
- * `docshape/openai`) and can be written by users.
+ * an SDK: providers live in their own entry points (`@eveningostudio/docshape/anthropic`,
+ * `@eveningostudio/docshape/openai`) and can be written by users.
  *
  * Providers throw `ProviderError` (or `AbortedError`) for transport failures.
  */

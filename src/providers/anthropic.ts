@@ -196,7 +196,7 @@ function toProviderError(error: unknown): Error {
  * and constrains the answer with structured outputs generated from the Zod schema.
  *
  * ```ts
- * import { anthropic } from 'docshape/anthropic';
+ * import { anthropic } from '@eveningostudio/docshape/anthropic';
  * const provider = anthropic({ model: 'claude-haiku-5-5', effort: 'low' });
  * ```
  */

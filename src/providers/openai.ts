@@ -143,7 +143,7 @@ function toProviderError(name: string, error: unknown): Error {
  * local server such as Ollama, so documents never leave your machine.
  *
  * ```ts
- * import { openaiCompatible } from 'docshape/openai';
+ * import { openaiCompatible } from '@eveningostudio/docshape/openai';
  * const local = openaiCompatible({ baseURL: 'http://localhost:11434/v1', apiKey: 'ollama', model: 'qwen2.5vl:7b' });
  * ```
  */

@@ -7,8 +7,8 @@
  * Check that the model is enabled in your account and region first.
  */
 import { AnthropicBedrockMantle } from '@anthropic-ai/bedrock-sdk';
-import { deliveryNoteSchema, extract } from 'docshape';
-import { anthropic } from 'docshape/anthropic';
+import { deliveryNoteSchema, extract } from '@eveningostudio/docshape';
+import { anthropic } from '@eveningostudio/docshape/anthropic';
 
 const provider = anthropic({
   client: new AnthropicBedrockMantle({ awsRegion: 'eu-central-1' }),

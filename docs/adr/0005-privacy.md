@@ -16,7 +16,7 @@ compliant setups easy.
   model's output (needed for review), never the document bytes.
 - The provider is a choice the user makes explicitly, with three documented options:
   the Claude API directly; Claude through a cloud provider in an EU region (a Bedrock or Vertex
-  client passed as `client`); or a local model through `docshape/openai` with Ollama, so documents
+  client passed as `client`); or a local model through `@eveningostudio/docshape/openai` with Ollama, so documents
   never leave the user's network.
 - The repository contains only fictional documents.
 
