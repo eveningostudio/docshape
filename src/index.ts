@@ -1,2 +1,34 @@
-/** Package version, kept in sync with package.json at release time. */
-export const VERSION: string = '0.0.0';
+export {
+  createExtractor,
+  extract,
+  safeExtract,
+  type ExtractOptions,
+  type Extraction,
+  type Extractor,
+  type SafeExtraction,
+} from './extract.js';
+export {
+  AbortedError,
+  ExtractionError,
+  isExtractionError,
+  ProviderError,
+  RefusedError,
+  TruncatedError,
+  UnsupportedInputError,
+  ValidationFailedError,
+  type AnyExtractionError,
+  type ExtractionErrorCode,
+  type FailedAttempt,
+} from './errors.js';
+export { loadDocument, sniffMediaType } from './input.js';
+export type {
+  DocumentInput,
+  Effort,
+  Input,
+  MediaType,
+  Provider,
+  ProviderSession,
+  ProviderTurn,
+  SessionInit,
+  Usage,
+} from './types.js';
