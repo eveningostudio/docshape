@@ -15,7 +15,8 @@ const startsWith = (
   offset = 0,
 ): boolean => bytes.every((byte, i) => data[offset + i] === byte);
 
-const ascii = (text: string): number[] => Array.from(new TextEncoder().encode(text));
+const ascii = (text: string): number[] =>
+  Array.from(new TextEncoder().encode(text));
 
 /** Detects the media type from the first bytes ("magic numbers"), not the extension. */
 export function sniffMediaType(data: Uint8Array): MediaType | undefined {

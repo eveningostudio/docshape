@@ -20,6 +20,8 @@
   "sideEffects": false,
   "exports": {
     ".": "./dist/index.js",
+    "./anthropic": "./dist/anthropic.js",
+    "./testing": "./dist/testing.js",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -43,7 +45,13 @@
     "check:package": "publint --strict && attw --pack . --profile esm-only"
   },
   "peerDependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "zod": "^4.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.18.0",

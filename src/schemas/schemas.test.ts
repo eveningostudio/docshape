@@ -198,23 +198,7 @@ describe('extending schemas', () => {
     const custom = invoiceObject
       .extend({ purchaseOrder: z.string().nullable() })
       .superRefine(checkTotals);
-    const {
-      documentTypeCode,
-      sdiRecipientCode,
-      pec,
-      withholdingTax,
-      stampDuty,
-      splitPayment,
-      ...base
-    } = invoice();
-    void [
-      documentTypeCode,
-      sdiRecipientCode,
-      pec,
-      withholdingTax,
-      stampDuty,
-      splitPayment,
-    ];
+    const base = invoiceObject.strip().parse(invoice());
     expect(custom.safeParse({ ...base, purchaseOrder: 'PO-7' }).success).toBe(
       true,
     );

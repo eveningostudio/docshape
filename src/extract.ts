@@ -24,7 +24,7 @@ import {
 } from './types.js';
 
 export interface ExtractOptions {
-  /** LLM provider. */
+  /** LLM provider. Defaults to `anthropic()` from `docshape/anthropic`. */
   provider?: Provider | undefined;
   /** Repair turns after a validation failure (0 disables repairs). Default 1. */
   maxRepairs?: number | undefined;
@@ -92,7 +92,17 @@ async function resolveProvider(
   provider: Provider | undefined,
 ): Promise<Provider> {
   if (provider) return provider;
-  throw new TypeError('No provider given.');
+  // Loaded lazily so code that passes its own provider never needs @anthropic-ai/sdk.
+  try {
+    const { anthropic } = await import('./providers/anthropic.js');
+    return anthropic();
+  } catch (cause) {
+    throw new ProviderError(
+      'anthropic',
+      'No provider given and @anthropic-ai/sdk could not be loaded. Install it, or pass `provider`.',
+      { retryable: false, cause },
+    );
+  }
 }
 
 /**
