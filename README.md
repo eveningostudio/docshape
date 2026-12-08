@@ -160,16 +160,22 @@ one is about a hundred lines. See
 
 ## Schemas
 
-| Name              | Export                 | Business rules checked                                                                                             |
-| ----------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `invoice`         | `invoiceSchema`        | Lines sum to net, VAT breakdown sums to VAT, net + VAT = gross, IBAN check digits                                  |
-| `italian-invoice` | `italianInvoiceSchema` | The above, plus partita IVA check digit, codice fiscale format, amount due after ritenuta, split payment and bollo |
-| `delivery-note`   | `deliveryNoteSchema`   | Positive quantities, carrier present when transport is by carrier                                                  |
-| `receipt`         | `receiptSchema`        | Items sum to the total                                                                                             |
-| `quote`           | `quoteSchema`          | Same totals checks as invoices                                                                                     |
+| Name              | Export                 | Business rules checked                                                                                                                              |
+| ----------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invoice`         | `invoiceSchema`        | Lines sum to net, VAT breakdown sums to VAT, net + VAT = gross, IBAN check digits                                                                   |
+| `italian-invoice` | `italianInvoiceSchema` | The above, plus partita IVA, codice fiscale and Italian IBAN (CIN) check characters, CAP format, amount due after ritenuta, split payment and bollo |
+| `delivery-note`   | `deliveryNoteSchema`   | Positive quantities, carrier present when transport is by carrier                                                                                   |
+| `receipt`         | `receiptSchema`        | Items sum to the total                                                                                                                              |
+| `quote`           | `quoteSchema`          | Same totals checks as invoices                                                                                                                      |
 
 Totals are compared with a tolerance of one cent per summed line, because
 documents round per line.
+
+The Italian identifier checks come from
+[zod-italia](https://github.com/eveningostudio/zod-italia), installed as a
+dependency. Identifiers are compared without spaces and in uppercase, so
+`it 0123 4567 897` passes the same check as `IT01234567897`; a misread digit
+or letter fails it, and the model gets a repair turn that names the field.
 
 Extend a bundled schema and keep its rules:
 
@@ -256,7 +262,10 @@ mismatch.
 
 ### Results
 
-Default effort, run on 2026-12-08. Full reports:
+Default effort, run on 2026-12-08. Opus and Sonnet ran before the codici
+fiscali and IBANs in three Italian invoices were corrected to have valid
+check characters (the values changed, nothing else did); Haiku ran after.
+Full reports:
 [Opus 5.5](eval/results/2026-12-08-claude-opus-5-5.json),
 [Sonnet 5.5](eval/results/2026-12-08-claude-sonnet-5-5.json),
 [Haiku 5.5](eval/results/2026-12-08-claude-haiku-5-5.json).
@@ -265,7 +274,7 @@ Default effort, run on 2026-12-08. Full reports:
 | ------------------- | ----: | -----------------: | --------------: | ------: | -------------: | ----------: |
 | `claude-opus-5-5`   | 13/13 |              12/13 | 99.8% (594/595) |       0 |          $0.46 |       5.9 s |
 | `claude-sonnet-5-5` | 12/13 |              12/13 | 90.6% (539/595) |       2 |          $0.29 |       3.8 s |
-| `claude-haiku-5-5`  | 13/13 |              11/13 | 99.5% (592/595) |       0 |         $0.016 |       5.5 s |
+| `claude-haiku-5-5`  | 13/13 |              10/13 | 99.0% (589/595) |       0 |         $0.016 |       5.2 s |
 
 What went wrong:
 
@@ -279,8 +288,10 @@ What went wrong:
   earlier run, before the IBAN check existed, Sonnet added a digit to an
   IBAN and the answer passed; now that answer fails validation and gets a
   repair turn.
-- **Haiku 5.5** wrote `0` for an empty discount column (two lines) and read
-  a card payment on the receipt photo as `other`.
+- **Haiku 5.5** wrote `0` for an empty discount column on two invoices
+  (four lines), read a card payment on the receipt photo as `other` and
+  dropped a comma from its address. A run an hour earlier on the same
+  documents missed one field in total.
 
 Read this as "the pipeline works end to end", not as a promise about your
 documents:
@@ -370,7 +381,6 @@ The suite runs offline, with no API key:
 
 - A harder eval set (real scans, multi-page documents) and repeated runs to measure variance
 - Batch mode on the Message Batches API (half price, for nightly jobs)
-- Use [zod-italia](https://github.com/eveningostudio/zod-italia) for Italian identifiers
 
 ## Contributing
 
