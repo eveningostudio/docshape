@@ -1,0 +1,19 @@
+Da: Farmacia San Marco <scontrini@farmaciasanmarco.example>
+Oggetto: Il tuo scontrino digitale
+
+FARMACIA SAN MARCO
+Piazza San Marco 4, 42121 Reggio Emilia
+P.IVA IT09422611088
+
+DOCUMENTO COMMERCIALE di vendita o prestazione
+--------------------------------------------
+Crema mani 75 ml                        8,90
+2 x Integratore vitamina D             25,80
+Sconto fedeltà                         -3,00
+--------------------------------------------
+TOTALE COMPLESSIVO                     31,70
+Pagamento contante                     31,70
+
+28/11/2026 17:05   DOC.N. 2811-0091
+
+(Scontrino sintetico per il set di valutazione docshape: dati di fantasia.)

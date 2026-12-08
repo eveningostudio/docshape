@@ -1,0 +1,82 @@
+{
+  "documentType": "invoice",
+  "number": "17",
+  "issueDate": "2026-10-31",
+  "dueDate": null,
+  "currency": "EUR",
+  "seller": {
+    "name": "Ing. Marco Ferri",
+    "vatId": "IT02794150967",
+    "taxCode": "FRRMRC80A01A944K",
+    "address": {
+      "street": "Via Po 3",
+      "postalCode": "40126",
+      "city": "Bologna",
+      "province": "BO",
+      "country": "IT"
+    },
+    "email": "marco.ferri@studioferri.example"
+  },
+  "buyer": {
+    "name": "Bianchi Arredamenti SpA",
+    "vatId": "IT12345678903",
+    "taxCode": "12345678903",
+    "address": {
+      "street": "Corso Francia 45",
+      "postalCode": "10138",
+      "city": "Torino",
+      "province": "TO",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "lines": [
+    {
+      "description": "Progettazione impianto elettrico",
+      "quantity": 1,
+      "unit": null,
+      "unitPrice": 1500,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 1500
+    },
+    {
+      "description": "Sopralluogo tecnico",
+      "quantity": 2,
+      "unit": null,
+      "unitPrice": 100,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 200
+    }
+  ],
+  "vatBreakdown": [
+    {
+      "rate": 22,
+      "taxableAmount": 1700,
+      "vatAmount": 374,
+      "exemptionNote": null
+    }
+  ],
+  "totals": {
+    "net": 1700,
+    "vat": 374,
+    "gross": 2074,
+    "amountDue": 1734
+  },
+  "payment": {
+    "method": "Bonifico bancario",
+    "iban": "IT02L1234512345123456789012",
+    "terms": null
+  },
+  "notes": null,
+  "documentTypeCode": null,
+  "sdiRecipientCode": "0000000",
+  "pec": "bianchiarredamenti@pec.example",
+  "withholdingTax": {
+    "rate": 20,
+    "amount": 340
+  },
+  "stampDuty": null,
+  "splitPayment": false
+}

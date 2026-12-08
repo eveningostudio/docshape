@@ -1,0 +1,79 @@
+{
+  "documentType": "invoice",
+  "number": "5/2026",
+  "issueDate": "2026-06-03",
+  "dueDate": null,
+  "currency": "EUR",
+  "seller": {
+    "name": "Giulia Neri",
+    "vatId": "IT07312880938",
+    "taxCode": "NREGLI92M45L219U",
+    "address": {
+      "street": "Via dei Mille 21",
+      "postalCode": "10123",
+      "city": "Torino",
+      "province": "TO",
+      "country": "IT"
+    },
+    "email": "giulia@nerigrafica.example"
+  },
+  "buyer": {
+    "name": "Rossi Consulting Srl",
+    "vatId": "IT01234567897",
+    "taxCode": "01234567897",
+    "address": {
+      "street": "Via Larga 12",
+      "postalCode": "20122",
+      "city": "Milano",
+      "province": "MI",
+      "country": "IT"
+    },
+    "email": "amministrazione@rossiconsulting.example"
+  },
+  "lines": [
+    {
+      "description": "Progetto logo e immagine coordinata",
+      "quantity": 1,
+      "unit": null,
+      "unitPrice": 950,
+      "discountPercent": null,
+      "vatRate": 0,
+      "amount": 950
+    },
+    {
+      "description": "Biglietti da visita (file di stampa)",
+      "quantity": 1,
+      "unit": null,
+      "unitPrice": 120,
+      "discountPercent": null,
+      "vatRate": 0,
+      "amount": 120
+    }
+  ],
+  "vatBreakdown": [
+    {
+      "rate": 0,
+      "taxableAmount": 1070,
+      "vatAmount": 0,
+      "exemptionNote": "Operazione senza applicazione dell'IVA ai sensi dell'art. 1, commi 54-89, L. 190/2014"
+    }
+  ],
+  "totals": {
+    "net": 1070,
+    "vat": 0,
+    "gross": 1070,
+    "amountDue": 1072
+  },
+  "payment": {
+    "method": "Bonifico bancario",
+    "iban": "IT33P0306909606100000012345",
+    "terms": null
+  },
+  "notes": null,
+  "documentTypeCode": null,
+  "sdiRecipientCode": "KRRH6B9",
+  "pec": null,
+  "withholdingTax": null,
+  "stampDuty": 2,
+  "splitPayment": false
+}

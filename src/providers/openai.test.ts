@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import OpenAI from 'openai';
-import { PDFDocument, StandardFonts } from 'pdf-lib';
+import PDFDocument from 'pdfkit';
 import { describe, expect, test } from 'vitest';
 import { extract } from '../extract.js';
 import {
@@ -81,16 +81,16 @@ type Message = { role: string; content: unknown };
 const userParts = (body: Record<string, unknown>) =>
   (body['messages'] as Message[])[1]!.content as unknown[];
 
-async function textPdf(text: string): Promise<Uint8Array> {
-  const doc = await PDFDocument.create();
-  const page = doc.addPage();
-  page.drawText(text, {
-    x: 50,
-    y: 700,
-    font: await doc.embedFont(StandardFonts.Helvetica),
-    size: 12,
+/** A one-page PDF, with `text` as its text layer (or no text at all). */
+function makePdf(text?: string): Promise<Uint8Array> {
+  return new Promise((resolve) => {
+    const doc = new PDFDocument();
+    const chunks: Buffer[] = [];
+    doc.on('data', (chunk: Buffer) => chunks.push(chunk));
+    doc.on('end', () => resolve(new Uint8Array(Buffer.concat(chunks))));
+    if (text) doc.text(text);
+    doc.end();
   });
-  return doc.save();
 }
 
 describe('openaiCompatible provider', () => {
@@ -136,7 +136,7 @@ describe('openaiCompatible provider', () => {
     const { fetch, requests } = scriptedFetch([
       { body: completion('{"number":"A","total":5}') },
     ]);
-    const data = await textPdf('Fattura n. 7 - Totale 5,00 EUR');
+    const data = await makePdf('Fattura n. 7 - Totale 5,00 EUR');
     await extract({ data, mediaType: 'application/pdf' }, schema, {
       provider: provider(fetch, { pdf: 'text' }),
     });
@@ -148,10 +148,8 @@ describe('openaiCompatible provider', () => {
 
   test('rejects a PDF without a text layer in text mode', async () => {
     const { fetch } = scriptedFetch([]);
-    const blank = await PDFDocument.create();
-    blank.addPage();
     const error = await extract(
-      { data: await blank.save(), mediaType: 'application/pdf' },
+      { data: await makePdf(), mediaType: 'application/pdf' },
       schema,
       {
         provider: provider(fetch, { pdf: 'text' }),

@@ -1,0 +1,58 @@
+{
+  "documentType": "credit_note",
+  "number": "AV-2026-031",
+  "issueDate": "2026-10-08",
+  "dueDate": null,
+  "currency": "EUR",
+  "seller": {
+    "name": "Atelier Lumière SARL",
+    "vatId": "FR40303265045",
+    "address": {
+      "street": "18 rue des Lilas",
+      "postalCode": "69003",
+      "city": "Lyon",
+      "province": null,
+      "country": "FR"
+    },
+    "email": null
+  },
+  "buyer": {
+    "name": "Rossi Consulting Srl",
+    "vatId": "IT01234567897",
+    "address": {
+      "street": "Via Larga 12",
+      "postalCode": "20122",
+      "city": "Milano",
+      "province": "MI",
+      "country": "IT"
+    },
+    "email": "amministrazione@rossiconsulting.example"
+  },
+  "lines": [
+    {
+      "description": "Retour : suspension Opaline (défaut de finition)",
+      "quantity": 2,
+      "unit": "u.",
+      "unitPrice": 185,
+      "discountPercent": null,
+      "vatRate": 20,
+      "amount": 370
+    }
+  ],
+  "vatBreakdown": [
+    {
+      "rate": 20,
+      "taxableAmount": 370,
+      "vatAmount": 74,
+      "exemptionNote": null
+    }
+  ],
+  "totals": {
+    "net": 370,
+    "vat": 74,
+    "gross": 444,
+    "amountDue": null
+  },
+  "payment": null,
+  "notes": null
+}

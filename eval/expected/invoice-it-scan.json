@@ -1,0 +1,75 @@
+{
+  "documentType": "invoice",
+  "number": "311",
+  "issueDate": "2026-03-09",
+  "dueDate": null,
+  "currency": "EUR",
+  "seller": {
+    "name": "Tipografia Gialli Snc",
+    "vatId": "IT09422611088",
+    "taxCode": "09422611088",
+    "address": {
+      "street": "Via Emilia 140",
+      "postalCode": "42124",
+      "city": "Reggio Emilia",
+      "province": "RE",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "buyer": {
+    "name": "Rossi Consulting Srl",
+    "vatId": "IT01234567897",
+    "taxCode": "01234567897",
+    "address": {
+      "street": "Via Larga 12",
+      "postalCode": "20122",
+      "city": "Milano",
+      "province": "MI",
+      "country": "IT"
+    },
+    "email": "amministrazione@rossiconsulting.example"
+  },
+  "lines": [
+    {
+      "description": "Volantini A5 fronte/retro",
+      "quantity": 2000,
+      "unit": "pz",
+      "unitPrice": 0.045,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 90
+    },
+    {
+      "description": "Impaginazione grafica",
+      "quantity": 1,
+      "unit": null,
+      "unitPrice": 80,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 80
+    }
+  ],
+  "vatBreakdown": [
+    {
+      "rate": 22,
+      "taxableAmount": 170,
+      "vatAmount": 37.4,
+      "exemptionNote": null
+    }
+  ],
+  "totals": {
+    "net": 170,
+    "vat": 37.4,
+    "gross": 207.4,
+    "amountDue": null
+  },
+  "payment": null,
+  "notes": null,
+  "documentTypeCode": null,
+  "sdiRecipientCode": null,
+  "pec": null,
+  "withholdingTax": null,
+  "stampDuty": null,
+  "splitPayment": false
+}

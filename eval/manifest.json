@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "id": "invoice-it-basic",
+      "file": "documents/invoice-it-basic.pdf",
+      "schema": "italian-invoice",
+      "expected": "expected/invoice-it-basic.json",
+      "notes": "Clean digital PDF, one VAT rate, a line discount, SDI code and IBAN."
+    },
+    {
+      "id": "invoice-it-professional",
+      "file": "documents/invoice-it-professional.pdf",
+      "schema": "italian-invoice",
+      "expected": "expected/invoice-it-professional.json",
+      "notes": "Professional's invoice with ritenuta d'acconto 20%: amount due differs from the total."
+    },
+    {
+      "id": "invoice-it-split-payment",
+      "file": "documents/invoice-it-split-payment.pdf",
+      "schema": "italian-invoice",
+      "expected": "expected/invoice-it-split-payment.json",
+      "notes": "Invoice to a public body: split payment (VAT paid by the buyer), two VAT rates, 6-character SDI office code."
+    },
+    {
+      "id": "invoice-it-forfettario",
+      "file": "documents/invoice-it-forfettario.pdf",
+      "schema": "italian-invoice",
+      "expected": "expected/invoice-it-forfettario.json",
+      "notes": "Flat-rate regime: no VAT, exemption note, 2 euro stamp duty added to the amount due."
+    },
+    {
+      "id": "invoice-it-scan",
+      "file": "documents/invoice-it-scan.png",
+      "schema": "italian-invoice",
+      "expected": "expected/invoice-it-scan.json",
+      "notes": "Scanned page: slightly rotated, grey background, noise. No text layer."
+    },
+    {
+      "id": "invoice-de-reverse-charge",
+      "file": "documents/invoice-de-reverse-charge.pdf",
+      "schema": "invoice",
+      "expected": "expected/invoice-de-reverse-charge.json",
+      "notes": "German intra-EU invoice: German number and date formats, reverse charge."
+    },
+    {
+      "id": "invoice-en-reverse-charge",
+      "file": "documents/invoice-en-reverse-charge.pdf",
+      "schema": "invoice",
+      "expected": "expected/invoice-en-reverse-charge.json",
+      "notes": "English invoice from Ireland to Italy, written-out dates, reverse charge."
+    },
+    {
+      "id": "credit-note-fr",
+      "file": "documents/credit-note-fr.pdf",
+      "schema": "invoice",
+      "expected": "expected/credit-note-fr.json",
+      "notes": "French credit note (avoir) with French number format."
+    },
+    {
+      "id": "ddt-own-transport",
+      "file": "documents/ddt-own-transport.pdf",
+      "schema": "delivery-note",
+      "expected": "expected/ddt-own-transport.json",
+      "notes": "Delivery note, transport by the sender, packages and weight."
+    },
+    {
+      "id": "ddt-carrier",
+      "file": "documents/ddt-carrier.pdf",
+      "schema": "delivery-note",
+      "expected": "expected/ddt-carrier.json",
+      "notes": "Delivery note shipped by a carrier to a different destination address."
+    },
+    {
+      "id": "receipt-photo",
+      "file": "documents/receipt-photo.jpg",
+      "schema": "receipt",
+      "expected": "expected/receipt-photo.json",
+      "notes": "Phone photo of a till receipt: rotated, blurred, uneven light."
+    },
+    {
+      "id": "receipt-text",
+      "file": "documents/receipt-text.txt",
+      "schema": "receipt",
+      "expected": "expected/receipt-text.json",
+      "notes": "Plain-text receipt (as received by email), with a discount line."
+    },
+    {
+      "id": "quote-it",
+      "file": "documents/quote-it.pdf",
+      "schema": "quote",
+      "expected": "expected/quote-it.json",
+      "notes": "Quote with validity date and conditions."
+    }
+  ]
+}

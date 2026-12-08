@@ -43,7 +43,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "check:package": "publint --strict && attw --pack . --profile esm-only"
+    "check:package": "publint --strict && attw --pack . --profile esm-only",
+    "eval": "npm run build && node dist/cli.js eval eval",
+    "eval:generate": "node scripts/generate-eval.ts"
   },
   "peerDependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
@@ -66,11 +68,12 @@
     "@anthropic-ai/sdk": "^1.18.0",
     "@arethetypeswrong/cli": "^0.18.5",
     "@types/node": "^26.6.11",
+    "@types/pdfkit": "^0.17.7",
     "@vitest/coverage-v8": "^5.1.2",
     "openai": "^7.71.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
-    "pdf-lib": "^1.17.1",
+    "pdfkit": "^0.21.0",
     "prettier": "^3.10.2",
     "publint": "^0.3.25",
     "sharp": "^0.35.6",

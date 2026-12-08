@@ -1,0 +1,75 @@
+{
+  "number": "PRV-2026-077",
+  "date": "2026-11-02",
+  "validUntil": "2026-12-02",
+  "currency": "EUR",
+  "seller": {
+    "name": "Pixel Bottega Srl",
+    "vatId": "IT06984320173",
+    "address": {
+      "street": "Via Nazionale 200",
+      "postalCode": "00184",
+      "city": "Roma",
+      "province": "RM",
+      "country": "IT"
+    },
+    "email": "preventivi@pixelbottega.example"
+  },
+  "buyer": {
+    "name": "Hotel Belvedere Srl",
+    "vatId": "IT03127450561",
+    "address": {
+      "street": "Lungolago Marconi 5",
+      "postalCode": "22100",
+      "city": "Como",
+      "province": "CO",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "subject": "Nuovo sito web Hotel Belvedere",
+  "lines": [
+    {
+      "description": "Sito web vetrina (5 pagine)",
+      "quantity": 1,
+      "unit": null,
+      "unitPrice": 2800,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 2800
+    },
+    {
+      "description": "Integrazione prenotazioni online",
+      "quantity": 1,
+      "unit": null,
+      "unitPrice": 1200,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 1200
+    },
+    {
+      "description": "Hosting e manutenzione (12 mesi)",
+      "quantity": 12,
+      "unit": "mesi",
+      "unitPrice": 45,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 540
+    }
+  ],
+  "vatBreakdown": [
+    {
+      "rate": 22,
+      "taxableAmount": 4540,
+      "vatAmount": 998.8,
+      "exemptionNote": null
+    }
+  ],
+  "totals": {
+    "net": 4540,
+    "vat": 998.8,
+    "gross": 5538.8,
+    "amountDue": null
+  },
+  "conditions": "Acconto 40% all'accettazione, saldo alla consegna. Consegna entro 6 settimane."
+}

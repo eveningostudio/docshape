@@ -1,0 +1,94 @@
+{
+  "documentType": "invoice",
+  "number": "2026-PA-0009",
+  "issueDate": "2026-09-22",
+  "dueDate": "2026-10-22",
+  "currency": "EUR",
+  "seller": {
+    "name": "Ferramenta Colombo Srl",
+    "vatId": "IT05561370155",
+    "taxCode": "05561370155",
+    "address": {
+      "street": "Via Garibaldi 88",
+      "postalCode": "24121",
+      "city": "Bergamo",
+      "province": "BG",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "buyer": {
+    "name": "Comune di Lago Verde",
+    "vatId": "IT08843120752",
+    "taxCode": "80012340752",
+    "address": {
+      "street": "Piazza del Municipio 1",
+      "postalCode": "73100",
+      "city": "Lecce",
+      "province": "LE",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "lines": [
+    {
+      "description": "Lampade LED stradali 40W",
+      "quantity": 24,
+      "unit": "pz",
+      "unitPrice": 89.9,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 2157.6
+    },
+    {
+      "description": "Manuale di manutenzione (stampato)",
+      "quantity": 2,
+      "unit": "pz",
+      "unitPrice": 25,
+      "discountPercent": null,
+      "vatRate": 4,
+      "amount": 50
+    },
+    {
+      "description": "Trasporto e consegna",
+      "quantity": 1,
+      "unit": null,
+      "unitPrice": 60,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 60
+    }
+  ],
+  "vatBreakdown": [
+    {
+      "rate": 22,
+      "taxableAmount": 2217.6,
+      "vatAmount": 487.87,
+      "exemptionNote": null
+    },
+    {
+      "rate": 4,
+      "taxableAmount": 50,
+      "vatAmount": 2,
+      "exemptionNote": null
+    }
+  ],
+  "totals": {
+    "net": 2267.6,
+    "vat": 489.87,
+    "gross": 2757.47,
+    "amountDue": 2267.6
+  },
+  "payment": {
+    "method": "Bonifico bancario",
+    "iban": "IT40S0542811101000000654321",
+    "terms": null
+  },
+  "notes": null,
+  "documentTypeCode": "TD01",
+  "sdiRecipientCode": "UFQ3K7",
+  "pec": null,
+  "withholdingTax": null,
+  "stampDuty": null,
+  "splitPayment": true
+}

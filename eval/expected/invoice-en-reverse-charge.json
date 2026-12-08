@@ -1,0 +1,71 @@
+{
+  "documentType": "invoice",
+  "number": "HS-10392",
+  "issueDate": "2026-11-15",
+  "dueDate": "2026-11-29",
+  "currency": "EUR",
+  "seller": {
+    "name": "Harbour Software Ltd",
+    "vatId": "IE6388047V",
+    "address": {
+      "street": "2 Dock Road",
+      "postalCode": "D02 X285",
+      "city": "Dublin 2",
+      "province": null,
+      "country": "IE"
+    },
+    "email": "billing@harboursoftware.example"
+  },
+  "buyer": {
+    "name": "Rossi Consulting Srl",
+    "vatId": "IT01234567897",
+    "address": {
+      "street": "Via Larga 12",
+      "postalCode": "20122",
+      "city": "Milano",
+      "province": "MI",
+      "country": "IT"
+    },
+    "email": "amministrazione@rossiconsulting.example"
+  },
+  "lines": [
+    {
+      "description": "Annual licence, Ledger Pro (10 seats)",
+      "quantity": 10,
+      "unit": null,
+      "unitPrice": 240,
+      "discountPercent": null,
+      "vatRate": 0,
+      "amount": 2400
+    },
+    {
+      "description": "Onboarding workshop (remote)",
+      "quantity": 1,
+      "unit": null,
+      "unitPrice": 600,
+      "discountPercent": null,
+      "vatRate": 0,
+      "amount": 600
+    }
+  ],
+  "vatBreakdown": [
+    {
+      "rate": 0,
+      "taxableAmount": 3000,
+      "vatAmount": 0,
+      "exemptionNote": "Reverse charge"
+    }
+  ],
+  "totals": {
+    "net": 3000,
+    "vat": 0,
+    "gross": 3000,
+    "amountDue": null
+  },
+  "payment": {
+    "method": "Bank transfer",
+    "iban": "IE29AIBK93115212345678",
+    "terms": "Net 14"
+  },
+  "notes": null
+}

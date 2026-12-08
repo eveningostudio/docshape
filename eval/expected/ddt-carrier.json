@@ -1,0 +1,57 @@
+{
+  "number": "DDT/2026/1290",
+  "date": "2026-12-01",
+  "sender": {
+    "name": "Bianchi Arredamenti SpA",
+    "vatId": "IT12345678903",
+    "address": {
+      "street": "Corso Francia 45",
+      "postalCode": "10138",
+      "city": "Torino",
+      "province": "TO",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "recipient": {
+    "name": "Hotel Belvedere Srl",
+    "vatId": "IT03127450561",
+    "address": {
+      "street": "Lungolago Marconi 5",
+      "postalCode": "22100",
+      "city": "Como",
+      "province": "CO",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "deliveryAddress": {
+    "street": "Via per Cernobbio 30",
+    "postalCode": "22100",
+    "city": "Como",
+    "province": "CO",
+    "country": "IT"
+  },
+  "transportReason": "Vendita",
+  "transportBy": "carrier",
+  "carrier": "Trasporti Veloci Srl",
+  "transportStart": "2026-12-02",
+  "packages": 9,
+  "grossWeightKg": 380,
+  "goodsAppearance": "Pallet",
+  "items": [
+    {
+      "code": "SD-ALBA",
+      "description": "Sedia Alba rovere naturale",
+      "quantity": 40,
+      "unit": "pz"
+    },
+    {
+      "code": "TV-160",
+      "description": "Tavolo Vela 160x90",
+      "quantity": 10,
+      "unit": "pz"
+    }
+  ],
+  "orderReference": null
+}

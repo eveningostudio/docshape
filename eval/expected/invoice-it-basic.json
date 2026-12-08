@@ -1,0 +1,88 @@
+{
+  "documentType": "invoice",
+  "number": "FPR 128/2026",
+  "issueDate": "2026-11-14",
+  "dueDate": "2026-12-14",
+  "currency": "EUR",
+  "seller": {
+    "name": "Rossi Consulting Srl",
+    "vatId": "IT01234567897",
+    "taxCode": "01234567897",
+    "address": {
+      "street": "Via Larga 12",
+      "postalCode": "20122",
+      "city": "Milano",
+      "province": "MI",
+      "country": "IT"
+    },
+    "email": "amministrazione@rossiconsulting.example"
+  },
+  "buyer": {
+    "name": "Bianchi Arredamenti SpA",
+    "vatId": "IT12345678903",
+    "taxCode": "12345678903",
+    "address": {
+      "street": "Corso Francia 45",
+      "postalCode": "10138",
+      "city": "Torino",
+      "province": "TO",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "lines": [
+    {
+      "description": "Analisi dei processi amministrativi",
+      "quantity": 16,
+      "unit": "h",
+      "unitPrice": 85,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 1360
+    },
+    {
+      "description": "Configurazione gestionale contabile",
+      "quantity": 1,
+      "unit": "pz",
+      "unitPrice": 1200,
+      "discountPercent": 10,
+      "vatRate": 22,
+      "amount": 1080
+    },
+    {
+      "description": "Formazione del personale",
+      "quantity": 6,
+      "unit": "h",
+      "unitPrice": 70,
+      "discountPercent": null,
+      "vatRate": 22,
+      "amount": 420
+    }
+  ],
+  "vatBreakdown": [
+    {
+      "rate": 22,
+      "taxableAmount": 2860,
+      "vatAmount": 629.2,
+      "exemptionNote": null
+    }
+  ],
+  "totals": {
+    "net": 2860,
+    "vat": 629.2,
+    "gross": 3489.2,
+    "amountDue": null
+  },
+  "payment": {
+    "method": "Bonifico bancario",
+    "iban": "IT60X0542811101000000123456",
+    "terms": "30 giorni data fattura"
+  },
+  "notes": null,
+  "documentTypeCode": "TD01",
+  "sdiRecipientCode": "M5UXCR1",
+  "pec": null,
+  "withholdingTax": null,
+  "stampDuty": null,
+  "splitPayment": false
+}

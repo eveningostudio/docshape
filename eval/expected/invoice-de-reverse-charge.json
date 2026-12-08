@@ -1,0 +1,71 @@
+{
+  "documentType": "invoice",
+  "number": "RE-2026-04471",
+  "issueDate": "2026-11-03",
+  "dueDate": "2026-12-03",
+  "currency": "EUR",
+  "seller": {
+    "name": "Müller Maschinenbau GmbH",
+    "vatId": "DE298114462",
+    "address": {
+      "street": "Industriestraße 8",
+      "postalCode": "70565",
+      "city": "Stuttgart",
+      "province": null,
+      "country": "DE"
+    },
+    "email": null
+  },
+  "buyer": {
+    "name": "Bianchi Arredamenti SpA",
+    "vatId": "IT12345678903",
+    "address": {
+      "street": "Corso Francia 45",
+      "postalCode": "10138",
+      "city": "Torino",
+      "province": "TO",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "lines": [
+    {
+      "description": "Ersatzteilset Fräsmaschine FM-200",
+      "quantity": 2,
+      "unit": "Stk.",
+      "unitPrice": 1340,
+      "discountPercent": null,
+      "vatRate": 0,
+      "amount": 2680
+    },
+    {
+      "description": "Wartung vor Ort (Techniker)",
+      "quantity": 7.5,
+      "unit": "Std.",
+      "unitPrice": 95,
+      "discountPercent": null,
+      "vatRate": 0,
+      "amount": 712.5
+    }
+  ],
+  "vatBreakdown": [
+    {
+      "rate": 0,
+      "taxableAmount": 3392.5,
+      "vatAmount": 0,
+      "exemptionNote": "Steuerschuldnerschaft des Leistungsempfängers"
+    }
+  ],
+  "totals": {
+    "net": 3392.5,
+    "vat": 0,
+    "gross": 3392.5,
+    "amountDue": null
+  },
+  "payment": {
+    "method": "Überweisung",
+    "iban": "DE89370400440532013000",
+    "terms": "30 Tage netto"
+  },
+  "notes": null
+}

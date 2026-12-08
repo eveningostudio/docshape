@@ -1,0 +1,63 @@
+{
+  "number": "842",
+  "date": "2026-11-20",
+  "sender": {
+    "name": "Ferramenta Colombo Srl",
+    "vatId": "IT05561370155",
+    "address": {
+      "street": "Via Garibaldi 88",
+      "postalCode": "24121",
+      "city": "Bergamo",
+      "province": "BG",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "recipient": {
+    "name": "Bianchi Arredamenti SpA",
+    "vatId": "IT12345678903",
+    "address": {
+      "street": "Corso Francia 45",
+      "postalCode": "10138",
+      "city": "Torino",
+      "province": "TO",
+      "country": "IT"
+    },
+    "email": null
+  },
+  "deliveryAddress": null,
+  "transportReason": "Vendita",
+  "transportBy": "sender",
+  "carrier": null,
+  "transportStart": "2026-11-20T08:30",
+  "packages": 3,
+  "grossWeightKg": 42.5,
+  "goodsAppearance": "Cartoni",
+  "items": [
+    {
+      "code": "VT-4x40",
+      "description": "Viti truciolari 4x40 (conf. 500)",
+      "quantity": 12,
+      "unit": "conf"
+    },
+    {
+      "code": "TS-08",
+      "description": "Tasselli nylon 8 mm (conf. 100)",
+      "quantity": 20,
+      "unit": "conf"
+    },
+    {
+      "code": "CR-110",
+      "description": "Cerniere a scomparsa 110°",
+      "quantity": 150,
+      "unit": "pz"
+    },
+    {
+      "code": null,
+      "description": "Colla vinilica 1 kg",
+      "quantity": 6,
+      "unit": "pz"
+    }
+  ],
+  "orderReference": "ORD-5531"
+}

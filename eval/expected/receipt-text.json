@@ -1,0 +1,31 @@
+{
+  "merchant": {
+    "name": "Farmacia San Marco",
+    "vatId": "IT09422611088",
+    "address": "Piazza San Marco 4, 42121 Reggio Emilia"
+  },
+  "date": "2026-11-28",
+  "time": "17:05",
+  "receiptNumber": "2811-0091",
+  "currency": "EUR",
+  "items": [
+    {
+      "description": "Crema mani 75 ml",
+      "quantity": null,
+      "amount": 8.9
+    },
+    {
+      "description": "Integratore vitamina D",
+      "quantity": 2,
+      "amount": 25.8
+    },
+    {
+      "description": "Sconto fedeltà",
+      "quantity": null,
+      "amount": -3
+    }
+  ],
+  "total": 31.7,
+  "vatTotal": null,
+  "paymentMethod": "cash"
+}
