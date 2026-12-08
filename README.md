@@ -17,6 +17,12 @@ exact errors back and one more try.
 - Token usage and an estimated cost on every result
 - A synthetic eval set of 13 documents (PDFs, a scan, a phone photo) with hand-written expected values
 
+![docshape extracting a receipt photo and an invoice PDF on Claude Haiku 5.5](docs/images/demo.gif)
+
+_A real run on `claude-haiku-5-5`, under one cent for both documents.
+Recorded with [VHS](https://github.com/charmbracelet/vhs) from
+[`docs/demo.tape`](docs/demo.tape)._
+
 ![An eval invoice next to the typed object the italian-invoice schema describes](docs/images/input-output.png)
 
 _Left: a synthetic invoice from the eval set. Right: its hand-written
@@ -365,7 +371,6 @@ The suite runs offline, with no API key:
 - A harder eval set (real scans, multi-page documents) and repeated runs to measure variance
 - Batch mode on the Message Batches API (half price, for nightly jobs)
 - Use [zod-italia](https://github.com/eveningostudio/zod-italia) for Italian identifiers
-- A recorded demo of a real extraction
 
 ## Contributing
 
