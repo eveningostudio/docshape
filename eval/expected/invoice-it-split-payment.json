@@ -81,7 +81,7 @@
   },
   "payment": {
     "method": "Bonifico bancario",
-    "iban": "IT40S0542811101000000654321",
+    "iban": "IT84S0542811101000000654321",
     "terms": null
   },
   "notes": "Scissione dei pagamenti - art. 17-ter DPR 633/72",

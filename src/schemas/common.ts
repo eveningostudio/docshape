@@ -111,6 +111,20 @@ export const tolerance = (parts: number): number =>
 export const sum = (values: readonly number[]): number =>
   values.reduce((total, value) => total + value, 0);
 
+/** ISO 13616 IBAN check (mod 97), ignoring spaces. */
+export function isValidIban(value: string): boolean {
+  const iban = value.replaceAll(' ', '').toUpperCase();
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return false;
+  const rearranged = iban.slice(4) + iban.slice(0, 4);
+  let remainder = 0;
+  for (const char of rearranged) {
+    const digits = /\d/.test(char) ? char : String(char.charCodeAt(0) - 55);
+    for (const digit of digits)
+      remainder = (remainder * 10 + Number(digit)) % 97;
+  }
+  return remainder === 1;
+}
+
 export const round2 = (value: number): number => Math.round(value * 100) / 100;
 
 /** Shape needed by `checkTotals`: any schema with these fields can reuse the checks. */

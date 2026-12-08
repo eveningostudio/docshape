@@ -5,7 +5,7 @@ import { italianInvoiceSchema } from './italian-invoice.js';
 import { quoteSchema } from './quote.js';
 import { receiptSchema } from './receipt.js';
 
-export { checkTotals, type TotalsShape } from './common.js';
+export { checkTotals, isValidIban, type TotalsShape } from './common.js';
 export { deliveryNoteSchema, type DeliveryNote } from './delivery-note.js';
 export { invoiceObject, invoiceSchema, type Invoice } from './invoice.js';
 export {

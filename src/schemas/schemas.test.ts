@@ -7,6 +7,7 @@ import {
   deliveryNoteSchema,
   invoiceObject,
   checkTotals,
+  isValidIban,
   isValidPartitaIva,
   italianInvoiceSchema,
   quoteSchema,
@@ -191,6 +192,38 @@ describe('isValidPartitaIva', () => {
       expect(isValidPartitaIva(value)).toBe(false);
     },
   );
+});
+
+describe('isValidIban', () => {
+  test('accepts valid IBANs, with or without spaces', () => {
+    for (const value of [
+      'IT60X0542811101000000123456',
+      'IT42 L123 4512 3451 2345 6789 012',
+      'DE89370400440532013000',
+      'GB82WEST12345698765432',
+    ])
+      expect(isValidIban(value)).toBe(true);
+  });
+
+  test('rejects a dropped, added or changed character', () => {
+    for (const value of [
+      'IT29P03069096061000000012345', // one digit too many, as Sonnet 5.5 once read it
+      'IT60X054281110100000012345',
+      'IT60X0542811101000000123457',
+      'not an iban',
+    ])
+      expect(isValidIban(value)).toBe(false);
+  });
+
+  test('an invalid IBAN fails the invoice schema with a hint for the repair turn', () => {
+    const result = invoiceObject.shape.payment.safeParse({
+      method: null,
+      iban: 'IT29P03069096061000000012345',
+      terms: null,
+    });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.message).toContain('re-read');
+  });
 });
 
 describe('extending schemas', () => {

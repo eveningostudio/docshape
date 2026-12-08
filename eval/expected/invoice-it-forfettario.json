@@ -66,7 +66,7 @@
   },
   "payment": {
     "method": "Bonifico bancario",
-    "iban": "IT33P0306909606100000012345",
+    "iban": "IT29P0306909606100000012345",
     "terms": null
   },
   "notes": "Imposta di bollo assolta sull'originale per importi superiori a 77,47 euro.",

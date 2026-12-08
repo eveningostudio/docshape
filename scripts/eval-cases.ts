@@ -307,7 +307,7 @@ function invoiceItProfessional(): EvalCase {
       },
       payment: {
         method: 'Bonifico bancario',
-        iban: 'IT02L1234512345123456789012',
+        iban: 'IT42L1234512345123456789012',
         terms: null,
       },
       notes: null,
@@ -347,7 +347,7 @@ function invoiceItSplitPayment(): EvalCase {
       totals: { ...base.totals, amountDue: base.totals.net },
       payment: {
         method: 'Bonifico bancario',
-        iban: 'IT40S0542811101000000654321',
+        iban: 'IT84S0542811101000000654321',
         terms: null,
       },
       notes: 'Scissione dei pagamenti - art. 17-ter DPR 633/72',
@@ -386,7 +386,7 @@ function invoiceItForfettario(): EvalCase {
       totals: { ...base.totals, amountDue: round2(base.totals.gross + 2) },
       payment: {
         method: 'Bonifico bancario',
-        iban: 'IT33P0306909606100000012345',
+        iban: 'IT29P0306909606100000012345',
         terms: null,
       },
       notes:

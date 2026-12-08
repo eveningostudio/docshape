@@ -3,6 +3,7 @@ import {
   checkTotals,
   currency,
   isoDate,
+  isValidIban,
   lineItemSchema,
   partySchema,
   totalsSchema,
@@ -33,7 +34,14 @@ export const invoiceObject = z.object({
         .string()
         .nullable()
         .describe('Payment method as printed (bank transfer, card...)'),
-      iban: z.string().nullable().describe('IBAN without spaces'),
+      iban: z
+        .string()
+        .refine(isValidIban, {
+          message:
+            'IBAN check digits do not match: re-read every character from the document.',
+        })
+        .nullable()
+        .describe('IBAN without spaces'),
       terms: z
         .string()
         .nullable()
