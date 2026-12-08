@@ -1,0 +1,268 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "startedAt": "2026-12-08T09:49:37.054Z",
+  "cases": [
+    {
+      "id": "invoice-it-basic",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 62,
+        "matched": 62,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6577,
+        "outputTokens": 1149,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.049288,
+      "durationMs": 9280
+    },
+    {
+      "id": "invoice-it-professional",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 56,
+        "matched": 56,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6563,
+        "outputTokens": 1117,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.048592,
+      "durationMs": 9559
+    },
+    {
+      "id": "invoice-it-split-payment",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 66,
+        "matched": 66,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6633,
+        "outputTokens": 1036,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.047252,
+      "durationMs": 8752
+    },
+    {
+      "id": "invoice-it-forfettario",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 55,
+        "matched": 55,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6636,
+        "outputTokens": 1011,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.046764,
+      "durationMs": 7994
+    },
+    {
+      "id": "invoice-it-scan",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 53,
+        "matched": 53,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 7459,
+        "outputTokens": 723,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.044296,
+      "durationMs": 6611
+    },
+    {
+      "id": "invoice-de-reverse-charge",
+      "schema": "invoice",
+      "ok": true,
+      "score": {
+        "total": 47,
+        "matched": 47,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5633,
+        "outputTokens": 654,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.035612,
+      "durationMs": 5867
+    },
+    {
+      "id": "invoice-en-reverse-charge",
+      "schema": "invoice",
+      "ok": true,
+      "score": {
+        "total": 47,
+        "matched": 47,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5566,
+        "outputTokens": 754,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.037344,
+      "durationMs": 6340
+    },
+    {
+      "id": "credit-note-fr",
+      "schema": "invoice",
+      "ok": true,
+      "score": {
+        "total": 38,
+        "matched": 38,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5460,
+        "outputTokens": 415,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.03014,
+      "durationMs": 3894
+    },
+    {
+      "id": "ddt-own-transport",
+      "schema": "delivery-note",
+      "ok": true,
+      "score": {
+        "total": 43,
+        "matched": 43,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5849,
+        "outputTokens": 483,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.033056,
+      "durationMs": 4719
+    },
+    {
+      "id": "ddt-carrier",
+      "schema": "delivery-note",
+      "ok": true,
+      "score": {
+        "total": 39,
+        "matched": 39,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5829,
+        "outputTokens": 437,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.032056,
+      "durationMs": 4399
+    },
+    {
+      "id": "receipt-photo",
+      "schema": "receipt",
+      "ok": true,
+      "score": {
+        "total": 19,
+        "matched": 19,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 2620,
+        "outputTokens": 215,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.01478,
+      "durationMs": 3054
+    },
+    {
+      "id": "receipt-text",
+      "schema": "receipt",
+      "ok": true,
+      "score": {
+        "total": 19,
+        "matched": 19,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 2307,
+        "outputTokens": 227,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.013768,
+      "durationMs": 3116
+    },
+    {
+      "id": "quote-it",
+      "schema": "quote",
+      "ok": true,
+      "score": {
+        "total": 51,
+        "matched": 51,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6063,
+        "outputTokens": 588,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.036012,
+      "durationMs": 5032
+    }
+  ],
+  "summary": {
+    "documents": 13,
+    "validDocuments": 13,
+    "perfectDocuments": 13,
+    "fieldAccuracy": 1,
+    "totalCostUsd": 0.46896,
+    "medianDurationMs": 5867,
+    "usage": {
+      "inputTokens": 73195,
+      "outputTokens": 8809,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  }
+}

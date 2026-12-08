@@ -216,9 +216,13 @@ The longer reasoning is in [`docs/adr`](docs/adr).
 - **Amounts are numbers.** Two decimals as `number` is safe for reading and
   checking documents; convert to cents or a decimal type before doing
   accounting with them. ([ADR 0002](docs/adr/0002-amounts-as-numbers.md))
-- **Structured outputs where available.** With Claude, the schema is sent as
-  `output_config.format`, so the answer is valid JSON in the right shape;
-  Zod then checks what JSON Schema can't express (sums, check digits).
+- **Structured outputs where they fit.** With Claude, the schema is sent as
+  `output_config.format`, so the answer is valid JSON in the right shape.
+  The API allows at most 16 nullable or union fields in such a schema, and
+  the invoice schemas have about 30, so in `auto` mode the provider falls
+  back to putting the JSON Schema in the system prompt when the API rejects
+  it, and remembers that for the schema. Either way Zod checks the answer,
+  including what JSON Schema can't express (sums, check digits).
 - **No prompt caching by default.** Each document is a different prompt, and
   most extractions finish in one call, so the cache-write premium would cost
   more than the repair turns it saves. ([ADR 0006](docs/adr/0006-no-prompt-caching-by-default.md))
@@ -245,9 +249,29 @@ The report scores every leaf field (numbers within one cent, strings
 compared after Unicode and whitespace normalisation) and lists each
 mismatch.
 
-**Results are not published yet.** The eval has not been run against a paid
-model for this release. When it is, the report will go here with the model,
-date and cost.
+### Results
+
+Claude Opus 5.5, default effort, run on 2026-12-08
+([full report](eval/results/2026-12-08-claude-opus-5-5.json)):
+
+| Documents | Valid | All fields correct | Field accuracy | Repairs |  Cost | Median time |
+| --------: | ----: | -----------------: | -------------: | ------: | ----: | ----------: |
+|        13 |    13 |                 13 | 100% (595/595) |       0 | $0.47 |       5.9 s |
+
+Read this as "the pipeline works end to end", not as a promise about your
+documents:
+
+- The documents are synthetic and clean. Even the scan and the photo are far
+  easier than a crumpled receipt or a fax.
+- The first run on this set found six wrong fields. Three were mistakes in
+  the expected values (a note that is printed on the invoice, an email that
+  isn't). The other three came from the prompt, which told the model to
+  remove spaces from identifiers; it also removed them from a document
+  number and an Irish postal code, and filled in a quantity of 1 that wasn't
+  printed. The prompt was fixed and the set was run again. A prompt tuned
+  on the same 13 documents it is measured on will look better here than on
+  new ones.
+- Other models have not been measured yet.
 
 ## Costs
 
@@ -263,12 +287,13 @@ Anthropic's pricing page as of December 2026, in USD per million tokens:
 | `claude-sonnet-5-5`         |     2 |     10 |
 | `claude-haiku-5-5`          |  0.10 |   0.50 |
 
-A one-page invoice is roughly 2,000–3,000 input tokens. Output is the JSON
-plus, on models that think, reasoning tokens billed as output. **Estimated**,
-not measured: about $0.03–0.07 per page on Opus 5.5, about $0.001 on
-Haiku 5.5, and under $1 for a full eval run on Opus 5.5. A repair turn
-roughly doubles the cost of that document. Check `costUsd` on your own
-documents before planning a budget.
+Measured on the eval set with Opus 5.5: a one-page invoice uses about
+5,500–7,500 input tokens (the page, the prompt and the schema) and 400–1,150
+output tokens, and costs $0.03–0.05. A receipt costs about $0.015. The whole
+13-document run cost $0.47. A repair turn roughly doubles the cost of that
+document. On Haiku 5.5 the same tokens would cost about a tenth of a cent
+per page; that is arithmetic, not a measured run, and Haiku's accuracy on
+this set is unknown.
 
 For OpenAI-compatible providers, pass `pricing` to `openaiCompatible` to get
 `costUsd`; without it the field is `undefined`.
@@ -323,7 +348,7 @@ The suite runs offline, with no API key:
 
 ## Roadmap
 
-- Publish eval results for Opus 5.5, Sonnet 5.5 and Haiku 5.5
+- Eval results for Sonnet 5.5 and Haiku 5.5, and a harder set (real scans, multi-page documents)
 - Batch mode on the Message Batches API (half price, for nightly jobs)
 - Use [zod-italia](https://github.com/eveningostudio/zod-italia) for Italian identifiers
 - A recorded demo of a real extraction
