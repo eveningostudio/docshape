@@ -46,7 +46,10 @@
     "check:package": "publint --strict && attw --pack . --profile esm-only",
     "eval": "npm run build && node dist/cli.js eval eval",
     "eval:generate": "node scripts/generate-eval.ts",
-    "record-fixtures": "npm run build && node scripts/record-fixtures.ts"
+    "record-fixtures": "npm run build && node scripts/record-fixtures.ts",
+    "changeset": "changeset",
+    "version-packages": "changeset version && prettier --write CHANGELOG.md .changeset",
+    "prepack": "npm run build"
   },
   "peerDependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
@@ -68,6 +71,7 @@
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
     "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
     "@types/node": "^26.6.11",
     "@types/pdfkit": "^0.17.7",
     "@vitest/coverage-v8": "^5.1.2",
@@ -83,5 +87,16 @@
     "unpdf": "^3.0.0",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eveningostudio/docshape.git"
+  },
+  "homepage": "https://github.com/eveningostudio/docshape#readme",
+  "bugs": {
+    "url": "https://github.com/eveningostudio/docshape/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
