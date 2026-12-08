@@ -1,0 +1,483 @@
+{
+  "case": {
+    "id": "ddt-carrier",
+    "file": "eval/documents/ddt-carrier.pdf",
+    "schema": "delivery-note"
+  },
+  "recordedAt": "2026-12-08T10:39:04.885Z",
+  "exchanges": [
+    {
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You extract data from business documents (invoices, credit notes, delivery notes, receipts, quotes) into JSON that matches the given schema.\n\nRules:\n- Use only what is written in the document. Never invent, guess or look up values.\n- If a field is missing, illegible or not applicable, use null. Use [] for an empty list.\n- Copy document numbers, postal codes and other codes exactly as printed, spaces included.\n- Write VAT IDs, tax codes and IBANs without spaces.\n- Never fill a value in from context: a quantity that is not printed is null, not 1.\n- Dates are ISO 8601 (YYYY-MM-DD). Read day/month order from the document's language and country.\n- Amounts are plain numbers with a dot as decimal separator, no currency symbols or thousands separators.\n- Follow the description of each field in the schema; it says what to do with discounts, signs and units.\n- Documents can be in any language; keep text values in the document's language.",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "<sha256:c2062f3ae01b145a69cc98a5c8c8795e02a4ad7d450b5fb591459061db396fce length:3508>"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Extract the data from the attached document (ddt-carrier.pdf)."
+              }
+            ]
+          }
+        ],
+        "output_config": {
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "$defs": {
+                "__schema0": {
+                  "type": "string"
+                },
+                "__schema1": {
+                  "type": "string",
+                  "description": "Document date\n\n{pattern: \"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))$\"}",
+                  "format": "date"
+                },
+                "__schema2": {
+                  "$ref": "#/$defs/__schema17",
+                  "description": "Mittente / cedente"
+                },
+                "__schema3": {
+                  "type": "string",
+                  "description": "Legal or trade name of the company or person"
+                },
+                "__schema4": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "VAT number exactly as printed, without spaces, including the country prefix if printed"
+                },
+                "__schema5": {
+                  "type": "string"
+                },
+                "__schema6": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema7"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "__schema7": {
+                  "type": "object",
+                  "description": "Postal address",
+                  "properties": {
+                    "street": {
+                      "$ref": "#/$defs/__schema8"
+                    },
+                    "postalCode": {
+                      "$ref": "#/$defs/__schema10"
+                    },
+                    "city": {
+                      "$ref": "#/$defs/__schema11"
+                    },
+                    "province": {
+                      "$ref": "#/$defs/__schema12"
+                    },
+                    "country": {
+                      "$ref": "#/$defs/__schema14"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "street",
+                    "postalCode",
+                    "city",
+                    "province",
+                    "country"
+                  ]
+                },
+                "__schema8": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema9"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Street and number"
+                },
+                "__schema9": {
+                  "type": "string"
+                },
+                "__schema10": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "__schema11": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "__schema12": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema13"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Province or region code, e.g. MI for Milano"
+                },
+                "__schema13": {
+                  "type": "string"
+                },
+                "__schema14": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema15"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO 3166-1 alpha-2 country code (IT, DE...), inferred from the address or VAT prefix"
+                },
+                "__schema15": {
+                  "type": "string",
+                  "description": "{minLength: 2, maxLength: 2}"
+                },
+                "__schema16": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "__schema17": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "$ref": "#/$defs/__schema3"
+                    },
+                    "vatId": {
+                      "$ref": "#/$defs/__schema4"
+                    },
+                    "address": {
+                      "$ref": "#/$defs/__schema6"
+                    },
+                    "email": {
+                      "$ref": "#/$defs/__schema16"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "vatId",
+                    "address",
+                    "email"
+                  ]
+                },
+                "__schema18": {
+                  "$ref": "#/$defs/__schema17",
+                  "description": "Destinatario / cessionario"
+                },
+                "__schema19": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema7"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Luogo di destinazione, only if different from the recipient address"
+                },
+                "__schema20": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema21"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Causale del trasporto as printed (vendita, conto visione, reso, conto lavorazione...)"
+                },
+                "__schema21": {
+                  "type": "string"
+                },
+                "__schema22": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema23"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Trasporto a cura del: mittente = sender, destinatario = recipient, vettore = carrier"
+                },
+                "__schema23": {
+                  "enum": [
+                    "sender",
+                    "recipient",
+                    "carrier"
+                  ]
+                },
+                "__schema24": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema25"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Carrier (vettore) name, when transport is by carrier"
+                },
+                "__schema25": {
+                  "type": "string"
+                },
+                "__schema26": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema27"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Start of transport (data e ora inizio trasporto) as ISO 8601 date or date-time"
+                },
+                "__schema27": {
+                  "type": "string"
+                },
+                "__schema28": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema29"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Number of packages (colli)"
+                },
+                "__schema29": {
+                  "type": "integer",
+                  "description": "{minimum: -9007199254740991, maximum: 9007199254740991}"
+                },
+                "__schema30": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema31"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Gross weight in kg (peso lordo)"
+                },
+                "__schema31": {
+                  "type": "number"
+                },
+                "__schema32": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema33"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Aspetto esteriore dei beni (cartoni, pallet, sfuso...)"
+                },
+                "__schema33": {
+                  "type": "string"
+                },
+                "__schema34": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/__schema35"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Item code / SKU"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "code",
+                      "description",
+                      "quantity",
+                      "unit"
+                    ]
+                  }
+                },
+                "__schema35": {
+                  "type": "string"
+                },
+                "__schema36": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema37"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Customer order number referenced on the document"
+                },
+                "__schema37": {
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "properties": {
+                "number": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "date": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "sender": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "recipient": {
+                  "$ref": "#/$defs/__schema18"
+                },
+                "deliveryAddress": {
+                  "$ref": "#/$defs/__schema19"
+                },
+                "transportReason": {
+                  "$ref": "#/$defs/__schema20"
+                },
+                "transportBy": {
+                  "$ref": "#/$defs/__schema22"
+                },
+                "carrier": {
+                  "$ref": "#/$defs/__schema24"
+                },
+                "transportStart": {
+                  "$ref": "#/$defs/__schema26"
+                },
+                "packages": {
+                  "$ref": "#/$defs/__schema28"
+                },
+                "grossWeightKg": {
+                  "$ref": "#/$defs/__schema30"
+                },
+                "goodsAppearance": {
+                  "$ref": "#/$defs/__schema32"
+                },
+                "items": {
+                  "$ref": "#/$defs/__schema34"
+                },
+                "orderReference": {
+                  "$ref": "#/$defs/__schema36"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "number",
+                "date",
+                "sender",
+                "recipient",
+                "deliveryAddress",
+                "transportReason",
+                "transportBy",
+                "carrier",
+                "transportStart",
+                "packages",
+                "grossWeightKg",
+                "goodsAppearance",
+                "items",
+                "orderReference"
+              ]
+            }
+          }
+        },
+        "fallbacks": "default"
+      },
+      "status": 200,
+      "response": {
+        "model": "claude-opus-5-5",
+        "id": "msg_011Chp7cdA3BuyFUV2GtDxFz",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"number\":\"DDT/2026/1290\",\"date\":\"2026-12-01\",\"sender\":{\"name\":\"Bianchi Arredamenti SpA\",\"vatId\":\"IT12345678903\",\"address\":{\"street\":\"Corso Francia 45\",\"postalCode\":\"10138\",\"city\":\"Torino\",\"province\":\"TO\",\"country\":\"IT\"},\"email\":null},\"recipient\":{\"name\":\"Hotel Belvedere Srl\",\"vatId\":\"IT03127450561\",\"address\":{\"street\":\"Lungolago Marconi 5\",\"postalCode\":\"22100\",\"city\":\"Como\",\"province\":\"CO\",\"country\":\"IT\"},\"email\":null},\"deliveryAddress\":{\"street\":\"Via per Cernobbio 30\",\"postalCode\":\"22100\",\"city\":\"Como\",\"province\":\"CO\",\"country\":\"IT\"},\"transportReason\":\"Vendita\",\"transportBy\":\"carrier\",\"carrier\":\"Trasporti Veloci Srl\",\"transportStart\":\"2026-12-02\",\"packages\":9,\"grossWeightKg\":380.0,\"goodsAppearance\":\"Pallet\",\"items\":[{\"code\":\"SD-ALBA\",\"description\":\"Sedia Alba rovere naturale\",\"quantity\":40,\"unit\":\"pz\"},{\"code\":\"TV-160\",\"description\":\"Tavolo Vela 160x90\",\"quantity\":10,\"unit\":\"pz\"}],\"orderReference\":null}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 5829,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "iterations": [
+            {
+              "input_tokens": 5829,
+              "output_tokens": 437,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens": 437,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

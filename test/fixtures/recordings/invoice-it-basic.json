@@ -1,0 +1,744 @@
+{
+  "case": {
+    "id": "invoice-it-basic",
+    "file": "eval/documents/invoice-it-basic.pdf",
+    "schema": "italian-invoice"
+  },
+  "recordedAt": "2026-12-08T10:38:56.904Z",
+  "exchanges": [
+    {
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You extract data from business documents (invoices, credit notes, delivery notes, receipts, quotes) into JSON that matches the given schema.\n\nRules:\n- Use only what is written in the document. Never invent, guess or look up values.\n- If a field is missing, illegible or not applicable, use null. Use [] for an empty list.\n- Copy document numbers, postal codes and other codes exactly as printed, spaces included.\n- Write VAT IDs, tax codes and IBANs without spaces.\n- Never fill a value in from context: a quantity that is not printed is null, not 1.\n- Dates are ISO 8601 (YYYY-MM-DD). Read day/month order from the document's language and country.\n- Amounts are plain numbers with a dot as decimal separator, no currency symbols or thousands separators.\n- Follow the description of each field in the schema; it says what to do with discounts, signs and units.\n- Documents can be in any language; keep text values in the document's language.",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "<sha256:78a1704de1b83d4024c10e7ddd90f3ea0ff41f68fa33a1320c983c2dafef0bdd length:3752>"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Extract the data from the attached document (invoice-it-basic.pdf)."
+              }
+            ]
+          }
+        ],
+        "output_config": {
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "$defs": {
+                "__schema0": {
+                  "enum": [
+                    "invoice",
+                    "credit_note",
+                    "proforma"
+                  ],
+                  "description": "credit_note for credit notes (nota di credito, Gutschrift, avoir)"
+                },
+                "__schema1": {
+                  "type": "string",
+                  "description": "Invoice number exactly as printed"
+                },
+                "__schema2": {
+                  "type": "string",
+                  "description": "Issue date\n\n{pattern: \"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))$\"}",
+                  "format": "date"
+                },
+                "__schema3": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "description": "Payment due date\n\n{pattern: \"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))$\"}",
+                      "format": "date"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "__schema4": {
+                  "type": "string",
+                  "description": "ISO 4217 currency code, e.g. EUR. Infer it from symbols (€ = EUR, £ = GBP, CHF...).\n\n{minLength: 3, maxLength: 3, pattern: \"^[A-Z]{3}$\"}"
+                },
+                "__schema5": {
+                  "$ref": "#/$defs/__schema21",
+                  "description": "Cedente / prestatore"
+                },
+                "__schema6": {
+                  "type": "string",
+                  "description": "Legal or trade name of the company or person"
+                },
+                "__schema7": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema8"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "VAT number exactly as printed, without spaces, including the country prefix if printed"
+                },
+                "__schema8": {
+                  "type": "string"
+                },
+                "__schema9": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "Postal address",
+                      "properties": {
+                        "street": {
+                          "$ref": "#/$defs/__schema10"
+                        },
+                        "postalCode": {
+                          "$ref": "#/$defs/__schema12"
+                        },
+                        "city": {
+                          "$ref": "#/$defs/__schema13"
+                        },
+                        "province": {
+                          "$ref": "#/$defs/__schema14"
+                        },
+                        "country": {
+                          "$ref": "#/$defs/__schema16"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "street",
+                        "postalCode",
+                        "city",
+                        "province",
+                        "country"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "__schema10": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema11"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Street and number"
+                },
+                "__schema11": {
+                  "type": "string"
+                },
+                "__schema12": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "__schema13": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "__schema14": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema15"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Province or region code, e.g. MI for Milano"
+                },
+                "__schema15": {
+                  "type": "string"
+                },
+                "__schema16": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema17"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "ISO 3166-1 alpha-2 country code (IT, DE...), inferred from the address or VAT prefix"
+                },
+                "__schema17": {
+                  "type": "string",
+                  "description": "{minLength: 2, maxLength: 2}"
+                },
+                "__schema18": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "__schema19": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema20"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Codice fiscale: 16 characters for people, 11 digits for companies. When one number is printed for both, as in \"P.IVA e C.F.\" or \"P.IVA / C.F.\", it is also the codice fiscale: the 11 digits without the country prefix."
+                },
+                "__schema20": {
+                  "type": "string"
+                },
+                "__schema21": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "$ref": "#/$defs/__schema6"
+                    },
+                    "vatId": {
+                      "$ref": "#/$defs/__schema7"
+                    },
+                    "address": {
+                      "$ref": "#/$defs/__schema9"
+                    },
+                    "email": {
+                      "$ref": "#/$defs/__schema18"
+                    },
+                    "taxCode": {
+                      "$ref": "#/$defs/__schema19"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "vatId",
+                    "address",
+                    "email",
+                    "taxCode"
+                  ]
+                },
+                "__schema22": {
+                  "$ref": "#/$defs/__schema21",
+                  "description": "Cessionario / committente"
+                },
+                "__schema23": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "description": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "unit": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/__schema24"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Unit of measure as printed (pz, kg, h...)"
+                      },
+                      "unitPrice": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/__schema25"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Net unit price"
+                      },
+                      "discountPercent": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/__schema26"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Line discount in percent. null when the line shows no discount (an empty discount column is null, not 0)"
+                      },
+                      "vatRate": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/__schema27"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "VAT rate in percent, e.g. 22 for 22%"
+                      },
+                      "amount": {
+                        "type": "number",
+                        "description": "Net line total as printed (after line discount, before VAT); negative for discount lines"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "description",
+                      "quantity",
+                      "unit",
+                      "unitPrice",
+                      "discountPercent",
+                      "vatRate",
+                      "amount"
+                    ]
+                  }
+                },
+                "__schema24": {
+                  "type": "string"
+                },
+                "__schema25": {
+                  "type": "number"
+                },
+                "__schema26": {
+                  "type": "number"
+                },
+                "__schema27": {
+                  "type": "number"
+                },
+                "__schema28": {
+                  "type": "array",
+                  "description": "VAT summary table, one row per rate; [] if not printed",
+                  "items": {
+                    "$ref": "#/$defs/__schema29"
+                  }
+                },
+                "__schema29": {
+                  "type": "object",
+                  "properties": {
+                    "rate": {
+                      "type": "number",
+                      "description": "VAT rate in percent; 0 for exempt or reverse charge"
+                    },
+                    "taxableAmount": {
+                      "type": "number"
+                    },
+                    "vatAmount": {
+                      "type": "number"
+                    },
+                    "exemptionNote": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/__schema30"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Legal reference printed for 0% rates, e.g. \"Art. 15 DPR 633/72\" or \"reverse charge\""
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "rate",
+                    "taxableAmount",
+                    "vatAmount",
+                    "exemptionNote"
+                  ]
+                },
+                "__schema30": {
+                  "type": "string"
+                },
+                "__schema31": {
+                  "type": "object",
+                  "properties": {
+                    "net": {
+                      "type": "number",
+                      "description": "Total taxable amount (imponibile), before VAT"
+                    },
+                    "vat": {
+                      "type": "number",
+                      "description": "Total VAT"
+                    },
+                    "gross": {
+                      "type": "number",
+                      "description": "Document total including VAT"
+                    },
+                    "amountDue": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/__schema32"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Amount to pay, when printed and different from gross (after withholding tax, deposits...)"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "net",
+                    "vat",
+                    "gross",
+                    "amountDue"
+                  ]
+                },
+                "__schema32": {
+                  "type": "number"
+                },
+                "__schema33": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema34"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Payment method as printed (bank transfer, card...)"
+                        },
+                        "iban": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema35"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "IBAN without spaces"
+                        },
+                        "terms": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/__schema36"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Payment terms as printed, e.g. \"30 days end of month\""
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "method",
+                        "iban",
+                        "terms"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "__schema34": {
+                  "type": "string"
+                },
+                "__schema35": {
+                  "type": "string"
+                },
+                "__schema36": {
+                  "type": "string"
+                },
+                "__schema37": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema38"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Free-text notes printed on the invoice, including legal statements such as split payment or stamp duty notes; VAT exemption notes belong in vatBreakdown. null if none. Join several with a newline"
+                },
+                "__schema38": {
+                  "type": "string"
+                },
+                "__schema39": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema40"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "FatturaPA document type (TD01 invoice, TD04 credit note...) if printed"
+                },
+                "__schema40": {
+                  "type": "string",
+                  "description": "{pattern: \"^TD\\\\d{2}$\"}"
+                },
+                "__schema41": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema42"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Codice destinatario SDI (7 characters, 6 for public administration); 0000000 if printed so"
+                },
+                "__schema42": {
+                  "type": "string",
+                  "description": "{pattern: \"^[A-Z0-9]{6,7}$\"}"
+                },
+                "__schema43": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema44"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Certified email (PEC) of the buyer, if printed"
+                },
+                "__schema44": {
+                  "type": "string"
+                },
+                "__schema45": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema46"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Ritenuta d'acconto, null if absent"
+                },
+                "__schema46": {
+                  "type": "object",
+                  "properties": {
+                    "rate": {
+                      "type": "number",
+                      "description": "Ritenuta d'acconto rate in percent, e.g. 20"
+                    },
+                    "amount": {
+                      "type": "number",
+                      "description": "Withholding amount, positive"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "rate",
+                    "amount"
+                  ]
+                },
+                "__schema47": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema48"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Imposta di bollo amount (usually 2.00), null if absent"
+                },
+                "__schema48": {
+                  "type": "number"
+                },
+                "__schema49": {
+                  "type": "boolean",
+                  "description": "True if the invoice states \"scissione dei pagamenti\" / split payment (art. 17-ter)"
+                }
+              },
+              "type": "object",
+              "properties": {
+                "documentType": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "number": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "issueDate": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "dueDate": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "currency": {
+                  "$ref": "#/$defs/__schema4"
+                },
+                "seller": {
+                  "$ref": "#/$defs/__schema5"
+                },
+                "buyer": {
+                  "$ref": "#/$defs/__schema22"
+                },
+                "lines": {
+                  "$ref": "#/$defs/__schema23"
+                },
+                "vatBreakdown": {
+                  "$ref": "#/$defs/__schema28"
+                },
+                "totals": {
+                  "$ref": "#/$defs/__schema31"
+                },
+                "payment": {
+                  "$ref": "#/$defs/__schema33"
+                },
+                "notes": {
+                  "$ref": "#/$defs/__schema37"
+                },
+                "documentTypeCode": {
+                  "$ref": "#/$defs/__schema39"
+                },
+                "sdiRecipientCode": {
+                  "$ref": "#/$defs/__schema41"
+                },
+                "pec": {
+                  "$ref": "#/$defs/__schema43"
+                },
+                "withholdingTax": {
+                  "$ref": "#/$defs/__schema45"
+                },
+                "stampDuty": {
+                  "$ref": "#/$defs/__schema47"
+                },
+                "splitPayment": {
+                  "$ref": "#/$defs/__schema49"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "documentType",
+                "number",
+                "issueDate",
+                "dueDate",
+                "currency",
+                "seller",
+                "buyer",
+                "lines",
+                "vatBreakdown",
+                "totals",
+                "payment",
+                "notes",
+                "documentTypeCode",
+                "sdiRecipientCode",
+                "pec",
+                "withholdingTax",
+                "stampDuty",
+                "splitPayment"
+              ]
+            }
+          }
+        },
+        "fallbacks": "default"
+      },
+      "status": 400,
+      "response": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools."
+        },
+        "request_id": "req_011Chp7bnsQuHzEo2Q5PFhMY"
+      }
+    },
+    {
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You extract data from business documents (invoices, credit notes, delivery notes, receipts, quotes) into JSON that matches the given schema.\n\nRules:\n- Use only what is written in the document. Never invent, guess or look up values.\n- If a field is missing, illegible or not applicable, use null. Use [] for an empty list.\n- Copy document numbers, postal codes and other codes exactly as printed, spaces included.\n- Write VAT IDs, tax codes and IBANs without spaces.\n- Never fill a value in from context: a quantity that is not printed is null, not 1.\n- Dates are ISO 8601 (YYYY-MM-DD). Read day/month order from the document's language and country.\n- Amounts are plain numbers with a dot as decimal separator, no currency symbols or thousands separators.\n- Follow the description of each field in the schema; it says what to do with discounts, signs and units.\n- Documents can be in any language; keep text values in the document's language.\n\nReply with only a JSON object that matches this JSON Schema, with no text before or after it:\n<schema>\n{\"$defs\":{\"__schema0\":{\"enum\":[\"invoice\",\"credit_note\",\"proforma\"],\"description\":\"credit_note for credit notes (nota di credito, Gutschrift, avoir)\"},\"__schema1\":{\"type\":\"string\",\"description\":\"Invoice number exactly as printed\"},\"__schema2\":{\"type\":\"string\",\"description\":\"Issue date\\n\\n{pattern: \\\"^(?:(?:\\\\\\\\d\\\\\\\\d[2468][048]|\\\\\\\\d\\\\\\\\d[13579][26]|\\\\\\\\d\\\\\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\\\\\d|2[0-8])))$\\\"}\",\"format\":\"date\"},\"__schema3\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Payment due date\\n\\n{pattern: \\\"^(?:(?:\\\\\\\\d\\\\\\\\d[2468][048]|\\\\\\\\d\\\\\\\\d[13579][26]|\\\\\\\\d\\\\\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\\\\\d|2[0-8])))$\\\"}\",\"format\":\"date\"},{\"type\":\"null\"}]},\"__schema4\":{\"type\":\"string\",\"description\":\"ISO 4217 currency code, e.g. EUR. Infer it from symbols (€ = EUR, £ = GBP, CHF...).\\n\\n{minLength: 3, maxLength: 3, pattern: \\\"^[A-Z]{3}$\\\"}\"},\"__schema5\":{\"$ref\":\"#/$defs/__schema21\",\"description\":\"Cedente / prestatore\"},\"__schema6\":{\"type\":\"string\",\"description\":\"Legal or trade name of the company or person\"},\"__schema7\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema8\"},{\"type\":\"null\"}],\"description\":\"VAT number exactly as printed, without spaces, including the country prefix if printed\"},\"__schema8\":{\"type\":\"string\"},\"__schema9\":{\"anyOf\":[{\"type\":\"object\",\"description\":\"Postal address\",\"properties\":{\"street\":{\"$ref\":\"#/$defs/__schema10\"},\"postalCode\":{\"$ref\":\"#/$defs/__schema12\"},\"city\":{\"$ref\":\"#/$defs/__schema13\"},\"province\":{\"$ref\":\"#/$defs/__schema14\"},\"country\":{\"$ref\":\"#/$defs/__schema16\"}},\"additionalProperties\":false,\"required\":[\"street\",\"postalCode\",\"city\",\"province\",\"country\"]},{\"type\":\"null\"}]},\"__schema10\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema11\"},{\"type\":\"null\"}],\"description\":\"Street and number\"},\"__schema11\":{\"type\":\"string\"},\"__schema12\":{\"type\":[\"string\",\"null\"]},\"__schema13\":{\"type\":[\"string\",\"null\"]},\"__schema14\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema15\"},{\"type\":\"null\"}],\"description\":\"Province or region code, e.g. MI for Milano\"},\"__schema15\":{\"type\":\"string\"},\"__schema16\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema17\"},{\"type\":\"null\"}],\"description\":\"ISO 3166-1 alpha-2 country code (IT, DE...), inferred from the address or VAT prefix\"},\"__schema17\":{\"type\":\"string\",\"description\":\"{minLength: 2, maxLength: 2}\"},\"__schema18\":{\"type\":[\"string\",\"null\"]},\"__schema19\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema20\"},{\"type\":\"null\"}],\"description\":\"Codice fiscale: 16 characters for people, 11 digits for companies. When one number is printed for both, as in \\\"P.IVA e C.F.\\\" or \\\"P.IVA / C.F.\\\", it is also the codice fiscale: the 11 digits without the country prefix.\"},\"__schema20\":{\"type\":\"string\"},\"__schema21\":{\"type\":\"object\",\"properties\":{\"name\":{\"$ref\":\"#/$defs/__schema6\"},\"vatId\":{\"$ref\":\"#/$defs/__schema7\"},\"address\":{\"$ref\":\"#/$defs/__schema9\"},\"email\":{\"$ref\":\"#/$defs/__schema18\"},\"taxCode\":{\"$ref\":\"#/$defs/__schema19\"}},\"additionalProperties\":false,\"required\":[\"name\",\"vatId\",\"address\",\"email\",\"taxCode\"]},\"__schema22\":{\"$ref\":\"#/$defs/__schema21\",\"description\":\"Cessionario / committente\"},\"__schema23\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"description\":{\"type\":\"string\"},\"quantity\":{\"type\":[\"number\",\"null\"]},\"unit\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema24\"},{\"type\":\"null\"}],\"description\":\"Unit of measure as printed (pz, kg, h...)\"},\"unitPrice\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema25\"},{\"type\":\"null\"}],\"description\":\"Net unit price\"},\"discountPercent\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema26\"},{\"type\":\"null\"}],\"description\":\"Line discount in percent. null when the line shows no discount (an empty discount column is null, not 0)\"},\"vatRate\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema27\"},{\"type\":\"null\"}],\"description\":\"VAT rate in percent, e.g. 22 for 22%\"},\"amount\":{\"type\":\"number\",\"description\":\"Net line total as printed (after line discount, before VAT); negative for discount lines\"}},\"additionalProperties\":false,\"required\":[\"description\",\"quantity\",\"unit\",\"unitPrice\",\"discountPercent\",\"vatRate\",\"amount\"]}},\"__schema24\":{\"type\":\"string\"},\"__schema25\":{\"type\":\"number\"},\"__schema26\":{\"type\":\"number\"},\"__schema27\":{\"type\":\"number\"},\"__schema28\":{\"type\":\"array\",\"description\":\"VAT summary table, one row per rate; [] if not printed\",\"items\":{\"$ref\":\"#/$defs/__schema29\"}},\"__schema29\":{\"type\":\"object\",\"properties\":{\"rate\":{\"type\":\"number\",\"description\":\"VAT rate in percent; 0 for exempt or reverse charge\"},\"taxableAmount\":{\"type\":\"number\"},\"vatAmount\":{\"type\":\"number\"},\"exemptionNote\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema30\"},{\"type\":\"null\"}],\"description\":\"Legal reference printed for 0% rates, e.g. \\\"Art. 15 DPR 633/72\\\" or \\\"reverse charge\\\"\"}},\"additionalProperties\":false,\"required\":[\"rate\",\"taxableAmount\",\"vatAmount\",\"exemptionNote\"]},\"__schema30\":{\"type\":\"string\"},\"__schema31\":{\"type\":\"object\",\"properties\":{\"net\":{\"type\":\"number\",\"description\":\"Total taxable amount (imponibile), before VAT\"},\"vat\":{\"type\":\"number\",\"description\":\"Total VAT\"},\"gross\":{\"type\":\"number\",\"description\":\"Document total including VAT\"},\"amountDue\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema32\"},{\"type\":\"null\"}],\"description\":\"Amount to pay, when printed and different from gross (after withholding tax, deposits...)\"}},\"additionalProperties\":false,\"required\":[\"net\",\"vat\",\"gross\",\"amountDue\"]},\"__schema32\":{\"type\":\"number\"},\"__schema33\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"method\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema34\"},{\"type\":\"null\"}],\"description\":\"Payment method as printed (bank transfer, card...)\"},\"iban\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema35\"},{\"type\":\"null\"}],\"description\":\"IBAN without spaces\"},\"terms\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema36\"},{\"type\":\"null\"}],\"description\":\"Payment terms as printed, e.g. \\\"30 days end of month\\\"\"}},\"additionalProperties\":false,\"required\":[\"method\",\"iban\",\"terms\"]},{\"type\":\"null\"}]},\"__schema34\":{\"type\":\"string\"},\"__schema35\":{\"type\":\"string\"},\"__schema36\":{\"type\":\"string\"},\"__schema37\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema38\"},{\"type\":\"null\"}],\"description\":\"Free-text notes printed on the invoice, including legal statements such as split payment or stamp duty notes; VAT exemption notes belong in vatBreakdown. null if none. Join several with a newline\"},\"__schema38\":{\"type\":\"string\"},\"__schema39\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema40\"},{\"type\":\"null\"}],\"description\":\"FatturaPA document type (TD01 invoice, TD04 credit note...) if printed\"},\"__schema40\":{\"type\":\"string\",\"description\":\"{pattern: \\\"^TD\\\\\\\\d{2}$\\\"}\"},\"__schema41\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema42\"},{\"type\":\"null\"}],\"description\":\"Codice destinatario SDI (7 characters, 6 for public administration); 0000000 if printed so\"},\"__schema42\":{\"type\":\"string\",\"description\":\"{pattern: \\\"^[A-Z0-9]{6,7}$\\\"}\"},\"__schema43\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema44\"},{\"type\":\"null\"}],\"description\":\"Certified email (PEC) of the buyer, if printed\"},\"__schema44\":{\"type\":\"string\"},\"__schema45\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema46\"},{\"type\":\"null\"}],\"description\":\"Ritenuta d'acconto, null if absent\"},\"__schema46\":{\"type\":\"object\",\"properties\":{\"rate\":{\"type\":\"number\",\"description\":\"Ritenuta d'acconto rate in percent, e.g. 20\"},\"amount\":{\"type\":\"number\",\"description\":\"Withholding amount, positive\"}},\"additionalProperties\":false,\"required\":[\"rate\",\"amount\"]},\"__schema47\":{\"anyOf\":[{\"$ref\":\"#/$defs/__schema48\"},{\"type\":\"null\"}],\"description\":\"Imposta di bollo amount (usually 2.00), null if absent\"},\"__schema48\":{\"type\":\"number\"},\"__schema49\":{\"type\":\"boolean\",\"description\":\"True if the invoice states \\\"scissione dei pagamenti\\\" / split payment (art. 17-ter)\"}},\"type\":\"object\",\"properties\":{\"documentType\":{\"$ref\":\"#/$defs/__schema0\"},\"number\":{\"$ref\":\"#/$defs/__schema1\"},\"issueDate\":{\"$ref\":\"#/$defs/__schema2\"},\"dueDate\":{\"$ref\":\"#/$defs/__schema3\"},\"currency\":{\"$ref\":\"#/$defs/__schema4\"},\"seller\":{\"$ref\":\"#/$defs/__schema5\"},\"buyer\":{\"$ref\":\"#/$defs/__schema22\"},\"lines\":{\"$ref\":\"#/$defs/__schema23\"},\"vatBreakdown\":{\"$ref\":\"#/$defs/__schema28\"},\"totals\":{\"$ref\":\"#/$defs/__schema31\"},\"payment\":{\"$ref\":\"#/$defs/__schema33\"},\"notes\":{\"$ref\":\"#/$defs/__schema37\"},\"documentTypeCode\":{\"$ref\":\"#/$defs/__schema39\"},\"sdiRecipientCode\":{\"$ref\":\"#/$defs/__schema41\"},\"pec\":{\"$ref\":\"#/$defs/__schema43\"},\"withholdingTax\":{\"$ref\":\"#/$defs/__schema45\"},\"stampDuty\":{\"$ref\":\"#/$defs/__schema47\"},\"splitPayment\":{\"$ref\":\"#/$defs/__schema49\"}},\"additionalProperties\":false,\"required\":[\"documentType\",\"number\",\"issueDate\",\"dueDate\",\"currency\",\"seller\",\"buyer\",\"lines\",\"vatBreakdown\",\"totals\",\"payment\",\"notes\",\"documentTypeCode\",\"sdiRecipientCode\",\"pec\",\"withholdingTax\",\"stampDuty\",\"splitPayment\"]}\n</schema>",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "document",
+                "source": {
+                  "type": "base64",
+                  "media_type": "application/pdf",
+                  "data": "<sha256:78a1704de1b83d4024c10e7ddd90f3ea0ff41f68fa33a1320c983c2dafef0bdd length:3752>"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Extract the data from the attached document (invoice-it-basic.pdf)."
+              }
+            ]
+          }
+        ],
+        "fallbacks": "default"
+      },
+      "status": 200,
+      "response": {
+        "model": "claude-opus-5-5",
+        "id": "msg_011Chp7bpcqHQvdLKgh4Bpbr",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS9QYKEAgUGAI4AUIIdGhpbmtpbmcSDLVq1gKzhEpK4W6k1xoM8cPSZ65Mn72PlyMVIjDtUweBqTOa1gBN1tnsg8TNXkyZOGgSJwIn8Gic3Un2C7DMVwpVOI629TpByjXJWwsqkgZCxYlWNDEs6wZY8KIo2FoVBUQWCM1ssArNl/zZQUbXJ1FNl1xLDUZ3oNxMGanLPMlzxTzm1o8aVwF6SnlmyusxlacvDA8SbWNsyOP25H4taP9RNRnCiheY96m2wDSepMUKBajz/4ZLT7ZxHxIVKSiAROYqcwEdlsqk9T/FnTftc3fWJ+OEBzM7EUzcsQG9/PF/gKDhFWFiyafGn4WJ5uHqezcxy8x4CeE8436rf/vH2KymQi+w5ioPiGhQKkC2u32LeVenTnKo0dD86uT0fNkG5+KfyWsnALOiCIJ+G8wckQbhWySD/RYo9j4cl2q3ukcKSy07lLIbAagmkFxCBVQl+EIupObedqW36GKo/6SdI77zund9yBZlC9/wrWJJwZFS+SE+lj8Xecwk6O4TVg2QNXr6bpDtX9TuhHA6RDLRpxpBldrc0AOUkn21NuP7aukBPySKRtE2vzYKfR/TA0ziSB5auruNGdonZsLTUe0WjawMQCc5CqOzoRuwo+cXh+dTkNUwnxzmPCA6SvXacJ5NOF+iTIGlpaZhfCsRWiTzzPr2F3PYTrW9VCSIUUyzQW+8G/G2KcDC3a1aQMiXfo4B88mdwTDgSDkGextQfEjsBuhrT0xlCWR1WJPiupEBWyo8Zls6N3skyUs6YwM4Rhd1GFsQr6PPUZMBEsKJJmjmd5nrpuEWYXgBjkhCbDw7+fxsS4pDvWrx7pSIMNTzCHWr5a8saTGSL/nUkr6k26zqxx4ftAD+MF1MelaEcDQTtIXHxIw2w8CIk9q9mFUFSZT7pOnt/FYTiYlJ7019nH0rDkUkLRWge3OeaTyH8r+K4d0yD7erDzdbESamExE3vMVA/VORgKG74h9LE4dCIUJfLw4ku3urR7Z56LqYgonWDISewKroIGSjKzQxtp1GFal1mktPBmrcOjj/4NzW3aKFDq0I1jQtLOABSvLUC1RJUjpfPPP1SWdRuGKAfAJQpQ1AItqxTw4zzX4cd8aEc78CV5o1Bm5PKUR3tOgWRFEL5oi67IMJGLCA3lXOI38eh5BmkxAYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "```json\n{\n  \"documentType\": \"invoice\",\n  \"number\": \"FPR 128/2026\",\n  \"issueDate\": \"2026-11-14\",\n  \"dueDate\": \"2026-12-14\",\n  \"currency\": \"EUR\",\n  \"seller\": {\n    \"name\": \"Rossi Consulting Srl\",\n    \"vatId\": \"IT01234567897\",\n    \"address\": {\n      \"street\": \"Via Larga 12\",\n      \"postalCode\": \"20122\",\n      \"city\": \"Milano\",\n      \"province\": \"MI\",\n      \"country\": \"IT\"\n    },\n    \"email\": \"amministrazione@rossiconsulting.example\",\n    \"taxCode\": \"01234567897\"\n  },\n  \"buyer\": {\n    \"name\": \"Bianchi Arredamenti SpA\",\n    \"vatId\": \"IT12345678903\",\n    \"address\": {\n      \"street\": \"Corso Francia 45\",\n      \"postalCode\": \"10138\",\n      \"city\": \"Torino\",\n      \"province\": \"TO\",\n      \"country\": \"IT\"\n    },\n    \"email\": null,\n    \"taxCode\": \"12345678903\"\n  },\n  \"lines\": [\n    {\n      \"description\": \"Analisi dei processi amministrativi\",\n      \"quantity\": 16,\n      \"unit\": \"h\",\n      \"unitPrice\": 85.0,\n      \"discountPercent\": null,\n      \"vatRate\": 22,\n      \"amount\": 1360.0\n    },\n    {\n      \"description\": \"Configurazione gestionale contabile\",\n      \"quantity\": 1,\n      \"unit\": \"pz\",\n      \"unitPrice\": 1200.0,\n      \"discountPercent\": 10,\n      \"vatRate\": 22,\n      \"amount\": 1080.0\n    },\n    {\n      \"description\": \"Formazione del personale\",\n      \"quantity\": 6,\n      \"unit\": \"h\",\n      \"unitPrice\": 70.0,\n      \"discountPercent\": null,\n      \"vatRate\": 22,\n      \"amount\": 420.0\n    }\n  ],\n  \"vatBreakdown\": [\n    {\n      \"rate\": 22,\n      \"taxableAmount\": 2860.0,\n      \"vatAmount\": 629.2,\n      \"exemptionNote\": null\n    }\n  ],\n  \"totals\": {\n    \"net\": 2860.0,\n    \"vat\": 629.2,\n    \"gross\": 3489.2,\n    \"amountDue\": null\n  },\n  \"payment\": {\n    \"method\": \"Bonifico bancario\",\n    \"iban\": \"IT60X0542811101000000123456\",\n    \"terms\": \"30 giorni data fattura\"\n  },\n  \"notes\": null,\n  \"documentTypeCode\": \"TD01\",\n  \"sdiRecipientCode\": \"M5UXCR1\",\n  \"pec\": null,\n  \"withholdingTax\": null,\n  \"stampDuty\": null,\n  \"splitPayment\": false\n}\n```"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 6708,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "iterations": [
+            {
+              "input_tokens": 6708,
+              "output_tokens": 1024,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens": 1024,
+          "output_tokens_details": {
+            "thinking_tokens": 114
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "case": {
+    "id": "receipt-photo",
+    "file": "eval/documents/receipt-photo.jpg",
+    "schema": "receipt"
+  },
+  "recordedAt": "2026-12-08T10:39:00.204Z",
+  "exchanges": [
+    {
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 16000,
+        "system": "You extract data from business documents (invoices, credit notes, delivery notes, receipts, quotes) into JSON that matches the given schema.\n\nRules:\n- Use only what is written in the document. Never invent, guess or look up values.\n- If a field is missing, illegible or not applicable, use null. Use [] for an empty list.\n- Copy document numbers, postal codes and other codes exactly as printed, spaces included.\n- Write VAT IDs, tax codes and IBANs without spaces.\n- Never fill a value in from context: a quantity that is not printed is null, not 1.\n- Dates are ISO 8601 (YYYY-MM-DD). Read day/month order from the document's language and country.\n- Amounts are plain numbers with a dot as decimal separator, no currency symbols or thousands separators.\n- Follow the description of each field in the schema; it says what to do with discounts, signs and units.\n- Documents can be in any language; keep text values in the document's language.",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/jpeg",
+                  "data": "<sha256:22dc328bd87a8a5dd7702d5b82812972a8bc775fbf56f9e1750886e1a6618069 length:45224>"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Extract the data from the attached document (receipt-photo.jpg)."
+              }
+            ]
+          }
+        ],
+        "output_config": {
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "$defs": {
+                "__schema0": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "vatId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "address": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/__schema1"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Address as a single line"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "vatId",
+                    "address"
+                  ]
+                },
+                "__schema1": {
+                  "type": "string"
+                },
+                "__schema2": {
+                  "type": "string",
+                  "description": "Purchase date\n\n{pattern: \"^(?:(?:\\\\d\\\\d[2468][048]|\\\\d\\\\d[13579][26]|\\\\d\\\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\\\d|30)|(?:02)-(?:0[1-9]|1\\\\d|2[0-8])))$\"}",
+                  "format": "date"
+                },
+                "__schema3": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema4"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Purchase time HH:MM"
+                },
+                "__schema4": {
+                  "type": "string",
+                  "description": "{pattern: \"^\\\\d{2}:\\\\d{2}(:\\\\d{2})?$\"}"
+                },
+                "__schema5": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "__schema6": {
+                  "type": "string",
+                  "description": "ISO 4217 currency code, e.g. EUR. Infer it from symbols (€ = EUR, £ = GBP, CHF...).\n\n{minLength: 3, maxLength: 3, pattern: \"^[A-Z]{3}$\"}"
+                },
+                "__schema7": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "description": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "amount": {
+                        "type": "number",
+                        "description": "Line total including VAT; negative for discounts"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "description",
+                      "quantity",
+                      "amount"
+                    ]
+                  }
+                },
+                "__schema8": {
+                  "type": "number",
+                  "description": "Total paid, including VAT"
+                },
+                "__schema9": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema10"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Total VAT if printed"
+                },
+                "__schema10": {
+                  "type": "number"
+                },
+                "__schema11": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "cash",
+                        "card",
+                        "other"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "type": "object",
+              "properties": {
+                "merchant": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "date": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "time": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "receiptNumber": {
+                  "$ref": "#/$defs/__schema5"
+                },
+                "currency": {
+                  "$ref": "#/$defs/__schema6"
+                },
+                "items": {
+                  "$ref": "#/$defs/__schema7"
+                },
+                "total": {
+                  "$ref": "#/$defs/__schema8"
+                },
+                "vatTotal": {
+                  "$ref": "#/$defs/__schema9"
+                },
+                "paymentMethod": {
+                  "$ref": "#/$defs/__schema11"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "merchant",
+                "date",
+                "time",
+                "receiptNumber",
+                "currency",
+                "items",
+                "total",
+                "vatTotal",
+                "paymentMethod"
+              ]
+            }
+          }
+        },
+        "fallbacks": "default"
+      },
+      "status": 200,
+      "response": {
+        "model": "claude-opus-5-5",
+        "id": "msg_011Chp7cP5TVrEwqzT3AXrSy",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"merchant\":{\"name\":\"BAR PASTICCERIA AURORA\",\"vatId\":\"IT06984320173\",\"address\":\"Via Roma 7, 10121 Torino\"},\"date\":\"2026-12-05\",\"time\":\"08:42\",\"receiptNumber\":\"0047-0213\",\"currency\":\"EUR\",\"items\":[{\"description\":\"Cappuccino\",\"quantity\":2,\"amount\":3.4},{\"description\":\"Brioche crema\",\"quantity\":2,\"amount\":3.0},{\"description\":\"Spremuta arancia\",\"quantity\":null,\"amount\":3.5}],\"total\":9.9,\"vatTotal\":0.9,\"paymentMethod\":\"card\"}"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2620,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "iterations": [
+            {
+              "input_tokens": 2620,
+              "output_tokens": 215,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "type": "message",
+              "model": null
+            }
+          ],
+          "output_tokens": 215,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ]
+}

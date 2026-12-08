@@ -34,7 +34,7 @@ describe.skipIf(recordings.length === 0)('recorded Claude responses', () => {
   test.each(recordings.map((r) => [r.case.id, r] as const))(
     '%s replays to valid data',
     async (_id, recording) => {
-      const responses = recording.exchanges.map((e) => e.response);
+      const exchanges = [...recording.exchanges];
       const requests: Array<Record<string, unknown>> = [];
       const replay = async (
         _url: string | URL | Request,
@@ -43,8 +43,9 @@ describe.skipIf(recordings.length === 0)('recorded Claude responses', () => {
         requests.push(
           JSON.parse(init?.body as string) as Record<string, unknown>,
         );
-        return new Response(JSON.stringify(responses.shift()), {
-          status: 200,
+        const next = exchanges.shift();
+        return new Response(JSON.stringify(next?.response), {
+          status: next?.status ?? 500,
           headers: { 'content-type': 'application/json' },
         });
       };
@@ -61,7 +62,10 @@ describe.skipIf(recordings.length === 0)('recorded Claude responses', () => {
         { provider },
       );
 
-      expect(result.attempts).toBe(recording.exchanges.length);
+      // A 400 "schema too complex" is retried with the schema in the prompt; it is not an attempt.
+      const answered = recording.exchanges.filter((e) => e.status === 200);
+      expect(result.attempts).toBe(answered.length);
+      expect(requests).toHaveLength(recording.exchanges.length);
       expect(requests[0]?.['model']).toBe(
         recording.exchanges[0]?.request['model'],
       );
