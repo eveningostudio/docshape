@@ -24,12 +24,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Build first: scripts/record-fixtures.ts imports the build output.
+      - run: npm run build
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
       # Tests never call a real LLM: they use fake providers and recorded HTTP fixtures.
       - run: npm run test:coverage
-      - run: npm run build
       - name: Check the published package (publint, Are The Types Wrong)
         run: npm run check:package
 

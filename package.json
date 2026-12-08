@@ -45,7 +45,8 @@
     "test:coverage": "vitest run --coverage",
     "check:package": "publint --strict && attw --pack . --profile esm-only",
     "eval": "npm run build && node dist/cli.js eval eval",
-    "eval:generate": "node scripts/generate-eval.ts"
+    "eval:generate": "node scripts/generate-eval.ts",
+    "record-fixtures": "npm run build && node scripts/record-fixtures.ts"
   },
   "peerDependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
