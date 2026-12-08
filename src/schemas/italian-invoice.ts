@@ -20,7 +20,7 @@ const italianPartySchema = partySchema.extend({
     .string()
     .nullable()
     .describe(
-      'Codice fiscale: 16 characters for people, 11 digits for companies',
+      'Codice fiscale: 16 characters for people, 11 digits for companies. When one number is printed for both, as in "P.IVA e C.F." or "P.IVA / C.F.", it is also the codice fiscale: the 11 digits without the country prefix.',
     ),
 });
 

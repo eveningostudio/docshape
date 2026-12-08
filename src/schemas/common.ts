@@ -61,7 +61,9 @@ export const lineItemSchema = z.object({
   discountPercent: z
     .number()
     .nullable()
-    .describe('Line discount in percent, if printed'),
+    .describe(
+      'Line discount in percent. null when the line shows no discount (an empty discount column is null, not 0)',
+    ),
   vatRate: z
     .number()
     .nullable()

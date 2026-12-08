@@ -43,7 +43,9 @@ export const invoiceObject = z.object({
   notes: z
     .string()
     .nullable()
-    .describe('Free-text notes printed on the invoice, if any'),
+    .describe(
+      'Free-text notes printed on the invoice, including legal statements such as split payment or stamp duty notes; VAT exemption notes belong in vatBreakdown. null if none. Join several with a newline',
+    ),
 });
 
 /** A generic European invoice or credit note, with totals consistency checks. */
