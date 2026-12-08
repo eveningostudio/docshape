@@ -350,7 +350,7 @@ function invoiceItSplitPayment(): EvalCase {
         iban: 'IT40S0542811101000000654321',
         terms: null,
       },
-      notes: null,
+      notes: 'Scissione dei pagamenti - art. 17-ter DPR 633/72',
       ...italianExtras,
       documentTypeCode: 'TD01',
       sdiRecipientCode: 'UFQ3K7',
@@ -389,7 +389,8 @@ function invoiceItForfettario(): EvalCase {
         iban: 'IT33P0306909606100000012345',
         terms: null,
       },
-      notes: null,
+      notes:
+        "Imposta di bollo assolta sull'originale per importi superiori a 77,47 euro.",
       ...italianExtras,
       sdiRecipientCode: 'KRRH6B9',
       stampDuty: 2,
@@ -417,7 +418,7 @@ function invoiceItScan(): EvalCase {
       dueDate: null,
       currency: 'EUR',
       seller: parties.gialli,
-      buyer: parties.rossi,
+      buyer: { ...parties.rossi, email: null }, // the scan doesn't print it
       lines,
       ...totalsFor(lines),
       payment: null,

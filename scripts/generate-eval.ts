@@ -51,6 +51,7 @@ interface Fields {
     terms: string | null;
   } | null;
   conditions: string | null;
+  notes: string | null;
   deliveryAddress: Address | null;
   transportReason: string | null;
   transportBy: 'sender' | 'recipient' | 'carrier' | null;
@@ -499,22 +500,9 @@ function invoicePdf(c: EvalCase): Promise<Buffer> {
       rows.push([L.due2, m(totals.amountDue), true]);
     y = Math.max(summaryEnd, totalsBox(doc, rows, y)) + 16;
 
-    if (e['splitPayment']) {
-      doc
-        .font('Helvetica')
-        .fontSize(8)
-        .text('Scissione dei pagamenti - art. 17-ter DPR 633/72', 40, y);
-      y += 14;
-    }
-    if (e['stampDuty']) {
-      doc
-        .font('Helvetica')
-        .fontSize(8)
-        .text(
-          "Imposta di bollo assolta sull'originale per importi superiori a 77,47 euro.",
-          40,
-          y,
-        );
+    const note = e['notes'] as string | null;
+    if (note) {
+      doc.font('Helvetica').fontSize(8).text(note, 40, y);
       y += 14;
     }
     const payment = e['payment'] as {
@@ -686,20 +674,30 @@ function svgText(
   );
 }
 
+/** Gaussian noise from a seeded generator, so the images are reproducible. */
 async function noise(
   width: number,
   height: number,
   sigma: number,
+  seed = 1,
 ): Promise<Buffer> {
-  return sharp({
-    create: {
-      width,
-      height,
-      channels: 3,
-      background: '#808080',
-      noise: { type: 'gaussian', mean: 128, sigma },
-    },
-  })
+  // mulberry32
+  let state = seed >>> 0;
+  const random = (): number => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const data = Buffer.alloc(width * height * 3);
+  for (let i = 0; i < data.length; i++) {
+    // Box-Muller
+    const g =
+      Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+    data[i] = Math.max(0, Math.min(255, Math.round(128 + g * sigma)));
+  }
+  return sharp(data, { raw: { width, height, channels: 3 } })
     .png()
     .toBuffer();
 }
