@@ -6,7 +6,9 @@ export const SYSTEM_PROMPT = `You extract data from business documents (invoices
 Rules:
 - Use only what is written in the document. Never invent, guess or look up values.
 - If a field is missing, illegible or not applicable, use null. Use [] for an empty list.
-- Copy identifiers (document numbers, VAT IDs, tax codes, IBANs) exactly, without spaces.
+- Copy document numbers, postal codes and other codes exactly as printed, spaces included.
+- Write VAT IDs, tax codes and IBANs without spaces.
+- Never fill a value in from context: a quantity that is not printed is null, not 1.
 - Dates are ISO 8601 (YYYY-MM-DD). Read day/month order from the document's language and country.
 - Amounts are plain numbers with a dot as decimal separator, no currency symbols or thousands separators.
 - Follow the description of each field in the schema; it says what to do with discounts, signs and units.
