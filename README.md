@@ -6,9 +6,9 @@
 Turn invoices, delivery notes (DDT), receipts and quotes into typed objects.
 You pass a PDF, a photo or a text file and a [Zod 4](https://zod.dev) schema;
 an LLM reads the document and docshape returns data that has passed the
-schema, business rules included (totals add up, VAT numbers have a valid
-check digit). When the answer fails validation, the model gets the exact
-errors back and one more try.
+schema, business rules included (totals add up, VAT numbers and IBANs have
+valid check digits). When the answer fails validation, the model gets the
+exact errors back and one more try.
 
 - TypeScript library and CLI, ESM, Node.js 22.12+
 - Claude by default; any OpenAI-compatible API (OpenAI, Mistral, a local Ollama) as an option
@@ -157,7 +157,7 @@ one is about a hundred lines. See
 
 | Name              | Export                 | Business rules checked                                                                                             |
 | ----------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `invoice`         | `invoiceSchema`        | Lines sum to net, VAT breakdown sums to VAT, net + VAT = gross                                                     |
+| `invoice`         | `invoiceSchema`        | Lines sum to net, VAT breakdown sums to VAT, net + VAT = gross, IBAN check digits                                  |
 | `italian-invoice` | `italianInvoiceSchema` | The above, plus partita IVA check digit, codice fiscale format, amount due after ritenuta, split payment and bollo |
 | `delivery-note`   | `deliveryNoteSchema`   | Positive quantities, carrier present when transport is by carrier                                                  |
 | `receipt`         | `receiptSchema`        | Items sum to the total                                                                                             |
@@ -251,41 +251,47 @@ mismatch.
 
 ### Results
 
-Default effort, run on 2026-12-08 (full reports:
+Default effort, run on 2026-12-08. Full reports:
 [Opus 5.5](eval/results/2026-12-08-claude-opus-5-5.json),
-[Haiku 5.5](eval/results/2026-12-08-claude-haiku-5-5.json)):
+[Sonnet 5.5](eval/results/2026-12-08-claude-sonnet-5-5.json),
+[Haiku 5.5](eval/results/2026-12-08-claude-haiku-5-5.json).
 
-| Model              | Valid | All fields correct | Field accuracy | Repairs | Cost (13 docs) | Median time |
-| ------------------ | ----: | -----------------: | -------------: | ------: | -------------: | ----------: |
-| `claude-opus-5-5`  | 13/13 |              13/13 | 100% (595/595) |       0 |          $0.47 |       6.3 s |
-| `claude-haiku-5-5` | 13/13 |              13/13 | 100% (595/595) |       0 |         $0.015 |       4.9 s |
+| Model                | Valid | All fields correct |  Field accuracy | Repairs | Cost (13 docs) | Median time |
+| -------------------- | ----: | -----------------: | --------------: | ------: | -------------: | ----------: |
+| `claude-opus-5-5`    | 13/13 |              12/13 | 99.8% (594/595) |       0 |          $0.46 |       5.9 s |
+| `claude-sonnet-5-5`  | 12/13 |              12/13 | 90.6% (539/595) |       2 |          $0.29 |       3.8 s |
+| `claude-haiku-5-5`\* | 13/13 |              11/13 | 99.5% (592/595) |       0 |         $0.016 |       5.1 s |
 
-Haiku 5.5's first run
-([report](eval/results/2026-12-08-claude-haiku-5-5-before-descriptions.json))
-scored 98.7% (587/595). Every amount, date, VAT number and IBAN was right;
-it left the codice fiscale empty where an invoice prints one number as
-"P.IVA / C.F.", skipped a printed split-payment note, and wrote `0` for an
-empty discount column. Three field descriptions were made more precise
-(`taxCode`, `notes`, `discountPercent`) and the second run had no misses.
-Opus 5.5 was run again with the new descriptions and stayed at 100%.
+\* Haiku's run on the current version was cut short (the API account ran
+out of credit); this row is the run just before three eval invoices got
+valid IBAN check digits, with the same prompt and schemas otherwise.
+
+What went wrong:
+
+- **Opus 5.5** returned the page footer ("Documento sintetico per il set di
+  valutazione…") as the scanned invoice's `notes`.
+- **Sonnet 5.5** failed one invoice: both answers were not parseable JSON.
+  With the schema in the prompt (see Design decisions) it sometimes writes
+  code inside the JSON, such as `"IT02 … 012".replace(" ", "")`; the prompt
+  now forbids that, which fixed it in a targeted rerun but not in this full
+  run. Another invoice needed a repair turn and then came out right. In an
+  earlier run, before the IBAN check existed, Sonnet added a digit to an
+  IBAN and the answer passed; now that answer fails validation and gets a
+  repair turn.
+- **Haiku 5.5** wrote `0` for an empty discount column (two lines) and read
+  a card payment on the receipt photo as `other`.
 
 Read this as "the pipeline works end to end", not as a promise about your
 documents:
 
 - The documents are synthetic and clean. Even the scan and the photo are far
   easier than a crumpled receipt or a fax.
-- Both the prompt and the field descriptions were adjusted after runs on
-  these same documents (details above and below), so the scores are
-  optimistic.
-- The first Opus 5.5 run found six wrong fields. Three were mistakes in
-  the expected values (a note that is printed on the invoice, an email that
-  isn't). The other three came from the prompt, which told the model to
-  remove spaces from identifiers; it also removed them from a document
-  number and an Irish postal code, and filled in a quantity of 1 that wasn't
-  printed. The prompt was fixed and the set was run again. A prompt tuned
-  on the same 13 documents it is measured on will look better here than on
-  new ones.
-- Sonnet 5.5 and other providers have not been measured yet.
+- The prompt and three field descriptions were adjusted after earlier runs on
+  these same documents, so the scores are optimistic. Those runs also found
+  three mistakes in the expected values, which were fixed.
+- Results vary between runs: the same model on the same documents has
+  missed different fields in different runs.
+- A failed document counts all its fields as missed.
 
 ## Costs
 
@@ -301,12 +307,12 @@ Anthropic's pricing page as of December 2026, in USD per million tokens:
 | `claude-sonnet-5-5`         |     2 |     10 |
 | `claude-haiku-5-5`          |  0.10 |   0.50 |
 
-Measured on the eval set with Opus 5.5: a one-page invoice uses about
-5,500–7,500 input tokens (the page, the prompt and the schema) and 400–1,150
-output tokens, and costs $0.03–0.05. A receipt costs about $0.015. The whole
-13-document run cost $0.47. A repair turn roughly doubles the cost of that
-document. On Haiku 5.5 an invoice cost about $0.0015 and a
-receipt under a tenth of a cent; the whole run cost $0.015.
+Measured on the eval set: a one-page invoice uses about 5,500–7,500 input
+tokens (the page, the prompt and the schema) and 400–1,150 output tokens. Per
+invoice that is $0.03–0.05 on Opus 5.5, about $0.02 on Sonnet 5.5 and about
+$0.0015 on Haiku 5.5; a receipt costs about a third of that. A full
+13-document run cost $0.46, $0.29 and $0.016 respectively. A repair turn
+roughly doubles the cost of that document.
 
 For OpenAI-compatible providers, pass `pricing` to `openaiCompatible` to get
 `costUsd`; without it the field is `undefined`.
@@ -361,7 +367,7 @@ The suite runs offline, with no API key:
 
 ## Roadmap
 
-- Eval results for Sonnet 5.5, and a harder set (real scans, multi-page documents)
+- A harder eval set (real scans, multi-page documents) and repeated runs to measure variance
 - Batch mode on the Message Batches API (half price, for nightly jobs)
 - Use [zod-italia](https://github.com/eveningostudio/zod-italia) for Italian identifiers
 - A recorded demo of a real extraction

@@ -1,0 +1,494 @@
+{
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "startedAt": "2026-12-08T10:44:29.475Z",
+  "cases": [
+    {
+      "id": "invoice-it-basic",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 62,
+        "matched": 62,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6742,
+        "outputTokens": 667,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.020154,
+      "durationMs": 4030
+    },
+    {
+      "id": "invoice-it-professional",
+      "schema": "italian-invoice",
+      "ok": false,
+      "score": {
+        "total": 56,
+        "matched": 0,
+        "mismatches": [
+          {
+            "path": "documentType",
+            "expected": "invoice"
+          },
+          {
+            "path": "number",
+            "expected": "17"
+          },
+          {
+            "path": "issueDate",
+            "expected": "2026-10-31"
+          },
+          {
+            "path": "dueDate",
+            "expected": null
+          },
+          {
+            "path": "currency",
+            "expected": "EUR"
+          },
+          {
+            "path": "seller.name",
+            "expected": "Ing. Marco Ferri"
+          },
+          {
+            "path": "seller.vatId",
+            "expected": "IT02794150967"
+          },
+          {
+            "path": "seller.taxCode",
+            "expected": "FRRMRC80A01A944K"
+          },
+          {
+            "path": "seller.address.street",
+            "expected": "Via Po 3"
+          },
+          {
+            "path": "seller.address.postalCode",
+            "expected": "40126"
+          },
+          {
+            "path": "seller.address.city",
+            "expected": "Bologna"
+          },
+          {
+            "path": "seller.address.province",
+            "expected": "BO"
+          },
+          {
+            "path": "seller.address.country",
+            "expected": "IT"
+          },
+          {
+            "path": "seller.email",
+            "expected": "marco.ferri@studioferri.example"
+          },
+          {
+            "path": "buyer.name",
+            "expected": "Bianchi Arredamenti SpA"
+          },
+          {
+            "path": "buyer.vatId",
+            "expected": "IT12345678903"
+          },
+          {
+            "path": "buyer.taxCode",
+            "expected": "12345678903"
+          },
+          {
+            "path": "buyer.address.street",
+            "expected": "Corso Francia 45"
+          },
+          {
+            "path": "buyer.address.postalCode",
+            "expected": "10138"
+          },
+          {
+            "path": "buyer.address.city",
+            "expected": "Torino"
+          },
+          {
+            "path": "buyer.address.province",
+            "expected": "TO"
+          },
+          {
+            "path": "buyer.address.country",
+            "expected": "IT"
+          },
+          {
+            "path": "buyer.email",
+            "expected": null
+          },
+          {
+            "path": "lines[0].description",
+            "expected": "Progettazione impianto elettrico"
+          },
+          {
+            "path": "lines[0].quantity",
+            "expected": 1
+          },
+          {
+            "path": "lines[0].unit",
+            "expected": null
+          },
+          {
+            "path": "lines[0].unitPrice",
+            "expected": 1500
+          },
+          {
+            "path": "lines[0].discountPercent",
+            "expected": null
+          },
+          {
+            "path": "lines[0].vatRate",
+            "expected": 22
+          },
+          {
+            "path": "lines[0].amount",
+            "expected": 1500
+          },
+          {
+            "path": "lines[1].description",
+            "expected": "Sopralluogo tecnico"
+          },
+          {
+            "path": "lines[1].quantity",
+            "expected": 2
+          },
+          {
+            "path": "lines[1].unit",
+            "expected": null
+          },
+          {
+            "path": "lines[1].unitPrice",
+            "expected": 100
+          },
+          {
+            "path": "lines[1].discountPercent",
+            "expected": null
+          },
+          {
+            "path": "lines[1].vatRate",
+            "expected": 22
+          },
+          {
+            "path": "lines[1].amount",
+            "expected": 200
+          },
+          {
+            "path": "vatBreakdown[0].rate",
+            "expected": 22
+          },
+          {
+            "path": "vatBreakdown[0].taxableAmount",
+            "expected": 1700
+          },
+          {
+            "path": "vatBreakdown[0].vatAmount",
+            "expected": 374
+          },
+          {
+            "path": "vatBreakdown[0].exemptionNote",
+            "expected": null
+          },
+          {
+            "path": "totals.net",
+            "expected": 1700
+          },
+          {
+            "path": "totals.vat",
+            "expected": 374
+          },
+          {
+            "path": "totals.gross",
+            "expected": 2074
+          },
+          {
+            "path": "totals.amountDue",
+            "expected": 1734
+          },
+          {
+            "path": "payment.method",
+            "expected": "Bonifico bancario"
+          },
+          {
+            "path": "payment.iban",
+            "expected": "IT42L1234512345123456789012"
+          },
+          {
+            "path": "payment.terms",
+            "expected": null
+          },
+          {
+            "path": "notes",
+            "expected": null
+          },
+          {
+            "path": "documentTypeCode",
+            "expected": null
+          },
+          {
+            "path": "sdiRecipientCode",
+            "expected": "0000000"
+          },
+          {
+            "path": "pec",
+            "expected": "bianchiarredamenti@pec.example"
+          },
+          {
+            "path": "withholdingTax.rate",
+            "expected": 20
+          },
+          {
+            "path": "withholdingTax.amount",
+            "expected": 340
+          },
+          {
+            "path": "stampDuty",
+            "expected": null
+          },
+          {
+            "path": "splitPayment",
+            "expected": false
+          }
+        ]
+      },
+      "errorCode": "VALIDATION_FAILED",
+      "attempts": 2,
+      "usage": {
+        "inputTokens": 15498,
+        "outputTokens": 3241,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.063406,
+      "durationMs": 16429
+    },
+    {
+      "id": "invoice-it-split-payment",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 66,
+        "matched": 66,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6798,
+        "outputTokens": 725,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.020846,
+      "durationMs": 4545
+    },
+    {
+      "id": "invoice-it-forfettario",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 55,
+        "matched": 55,
+        "mismatches": []
+      },
+      "attempts": 2,
+      "usage": {
+        "inputTokens": 14376,
+        "outputTokens": 1950,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.048252,
+      "durationMs": 11318
+    },
+    {
+      "id": "invoice-it-scan",
+      "schema": "italian-invoice",
+      "ok": true,
+      "score": {
+        "total": 53,
+        "matched": 53,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 7624,
+        "outputTokens": 529,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.020538,
+      "durationMs": 3243
+    },
+    {
+      "id": "invoice-de-reverse-charge",
+      "schema": "invoice",
+      "ok": true,
+      "score": {
+        "total": 47,
+        "matched": 47,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5734,
+        "outputTokens": 878,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.020248,
+      "durationMs": 5585
+    },
+    {
+      "id": "invoice-en-reverse-charge",
+      "schema": "invoice",
+      "ok": true,
+      "score": {
+        "total": 47,
+        "matched": 47,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5667,
+        "outputTokens": 526,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.016594,
+      "durationMs": 2889
+    },
+    {
+      "id": "credit-note-fr",
+      "schema": "invoice",
+      "ok": true,
+      "score": {
+        "total": 38,
+        "matched": 38,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5561,
+        "outputTokens": 401,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.015132,
+      "durationMs": 2594
+    },
+    {
+      "id": "ddt-own-transport",
+      "schema": "delivery-note",
+      "ok": true,
+      "score": {
+        "total": 43,
+        "matched": 43,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5849,
+        "outputTokens": 483,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.016528,
+      "durationMs": 3777
+    },
+    {
+      "id": "ddt-carrier",
+      "schema": "delivery-note",
+      "ok": true,
+      "score": {
+        "total": 39,
+        "matched": 39,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 5829,
+        "outputTokens": 435,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.016008,
+      "durationMs": 2672
+    },
+    {
+      "id": "receipt-photo",
+      "schema": "receipt",
+      "ok": true,
+      "score": {
+        "total": 19,
+        "matched": 19,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 2620,
+        "outputTokens": 215,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.00739,
+      "durationMs": 2648
+    },
+    {
+      "id": "receipt-text",
+      "schema": "receipt",
+      "ok": true,
+      "score": {
+        "total": 19,
+        "matched": 19,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 2307,
+        "outputTokens": 227,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.006884,
+      "durationMs": 2514
+    },
+    {
+      "id": "quote-it",
+      "schema": "quote",
+      "ok": true,
+      "score": {
+        "total": 51,
+        "matched": 51,
+        "mismatches": []
+      },
+      "attempts": 1,
+      "usage": {
+        "inputTokens": 6083,
+        "outputTokens": 588,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "costUsd": 0.018046,
+      "durationMs": 3952
+    }
+  ],
+  "summary": {
+    "documents": 13,
+    "validDocuments": 12,
+    "perfectDocuments": 12,
+    "fieldAccuracy": 0.9058823529411765,
+    "totalCostUsd": 0.29002600000000006,
+    "medianDurationMs": 3777,
+    "usage": {
+      "inputTokens": 90688,
+      "outputTokens": 10865,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  }
+}

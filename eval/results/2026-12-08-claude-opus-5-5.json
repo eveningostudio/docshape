@@ -1,7 +1,7 @@
 {
   "provider": "anthropic",
   "model": "claude-opus-5-5",
-  "startedAt": "2026-12-08T10:07:16.654Z",
+  "startedAt": "2026-12-08T10:43:59.545Z",
   "cases": [
     {
       "id": "invoice-it-basic",
@@ -14,13 +14,13 @@
       },
       "attempts": 1,
       "usage": {
-        "inputTokens": 6708,
-        "outputTokens": 812,
+        "inputTokens": 6742,
+        "outputTokens": 784,
         "cacheReadInputTokens": 0,
         "cacheCreationInputTokens": 0
       },
-      "costUsd": 0.043072,
-      "durationMs": 6990
+      "costUsd": 0.042648,
+      "durationMs": 7083
     },
     {
       "id": "invoice-it-professional",
@@ -33,13 +33,13 @@
       },
       "attempts": 1,
       "usage": {
-        "inputTokens": 6694,
-        "outputTokens": 1005,
+        "inputTokens": 6728,
+        "outputTokens": 625,
         "cacheReadInputTokens": 0,
         "cacheCreationInputTokens": 0
       },
-      "costUsd": 0.046876,
-      "durationMs": 7987
+      "costUsd": 0.039412,
+      "durationMs": 5932
     },
     {
       "id": "invoice-it-split-payment",
@@ -52,13 +52,13 @@
       },
       "attempts": 1,
       "usage": {
-        "inputTokens": 6764,
-        "outputTokens": 896,
+        "inputTokens": 6798,
+        "outputTokens": 909,
         "cacheReadInputTokens": 0,
         "cacheCreationInputTokens": 0
       },
-      "costUsd": 0.044976,
-      "durationMs": 7307
+      "costUsd": 0.045372,
+      "durationMs": 7880
     },
     {
       "id": "invoice-it-forfettario",
@@ -71,13 +71,13 @@
       },
       "attempts": 1,
       "usage": {
-        "inputTokens": 6767,
-        "outputTokens": 1083,
+        "inputTokens": 6801,
+        "outputTokens": 864,
         "cacheReadInputTokens": 0,
         "cacheCreationInputTokens": 0
       },
-      "costUsd": 0.048728,
-      "durationMs": 8229
+      "costUsd": 0.044484,
+      "durationMs": 9133
     },
     {
       "id": "invoice-it-scan",
@@ -85,18 +85,24 @@
       "ok": true,
       "score": {
         "total": 53,
-        "matched": 53,
-        "mismatches": []
+        "matched": 52,
+        "mismatches": [
+          {
+            "path": "notes",
+            "expected": null,
+            "actual": "Documento sintetico per il set di valutazione docshape. Dati di fantasia."
+          }
+        ]
       },
       "attempts": 1,
       "usage": {
-        "inputTokens": 7590,
-        "outputTokens": 729,
+        "inputTokens": 7624,
+        "outputTokens": 769,
         "cacheReadInputTokens": 0,
         "cacheCreationInputTokens": 0
       },
-      "costUsd": 0.04494,
-      "durationMs": 7442
+      "costUsd": 0.045876,
+      "durationMs": 6822
     },
     {
       "id": "invoice-de-reverse-charge",
@@ -109,13 +115,13 @@
       },
       "attempts": 1,
       "usage": {
-        "inputTokens": 5700,
-        "outputTokens": 874,
+        "inputTokens": 5734,
+        "outputTokens": 645,
         "cacheReadInputTokens": 0,
         "cacheCreationInputTokens": 0
       },
-      "costUsd": 0.04028,
-      "durationMs": 7369
+      "costUsd": 0.035836,
+      "durationMs": 5606
     },
     {
       "id": "invoice-en-reverse-charge",
@@ -128,13 +134,13 @@
       },
       "attempts": 1,
       "usage": {
-        "inputTokens": 5633,
-        "outputTokens": 779,
+        "inputTokens": 5667,
+        "outputTokens": 1009,
         "cacheReadInputTokens": 0,
         "cacheCreationInputTokens": 0
       },
-      "costUsd": 0.038112,
-      "durationMs": 6333
+      "costUsd": 0.042848,
+      "durationMs": 8171
     },
     {
       "id": "credit-note-fr",
@@ -147,13 +153,13 @@
       },
       "attempts": 1,
       "usage": {
-        "inputTokens": 5527,
-        "outputTokens": 540,
+        "inputTokens": 5561,
+        "outputTokens": 696,
         "cacheReadInputTokens": 0,
         "cacheCreationInputTokens": 0
       },
-      "costUsd": 0.032908,
-      "durationMs": 4674
+      "costUsd": 0.036164,
+      "durationMs": 5779
     },
     {
       "id": "ddt-own-transport",
@@ -172,7 +178,7 @@
         "cacheCreationInputTokens": 0
       },
       "costUsd": 0.033056,
-      "durationMs": 4950
+      "durationMs": 6445
     },
     {
       "id": "ddt-carrier",
@@ -191,7 +197,7 @@
         "cacheCreationInputTokens": 0
       },
       "costUsd": 0.032056,
-      "durationMs": 4090
+      "durationMs": 4928
     },
     {
       "id": "receipt-photo",
@@ -210,7 +216,7 @@
         "cacheCreationInputTokens": 0
       },
       "costUsd": 0.01478,
-      "durationMs": 2845
+      "durationMs": 3876
     },
     {
       "id": "receipt-text",
@@ -229,7 +235,7 @@
         "cacheCreationInputTokens": 0
       },
       "costUsd": 0.013768,
-      "durationMs": 2999
+      "durationMs": 2862
     },
     {
       "id": "quote-it",
@@ -248,19 +254,19 @@
         "cacheCreationInputTokens": 0
       },
       "costUsd": 0.036092,
-      "durationMs": 5271
+      "durationMs": 5065
     }
   ],
   "summary": {
     "documents": 13,
     "validDocuments": 13,
-    "perfectDocuments": 13,
-    "fieldAccuracy": 1,
-    "totalCostUsd": 0.46964399999999995,
-    "medianDurationMs": 6333,
+    "perfectDocuments": 12,
+    "fieldAccuracy": 0.9983193277310924,
+    "totalCostUsd": 0.4623919999999999,
+    "medianDurationMs": 5932,
     "usage": {
-      "inputTokens": 74071,
-      "outputTokens": 8668,
+      "inputTokens": 74343,
+      "outputTokens": 8251,
       "cacheReadInputTokens": 0,
       "cacheCreationInputTokens": 0
     }
