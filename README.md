@@ -118,9 +118,8 @@ The summary line goes to stderr and the JSON to stdout (or `--out`), so the
 output can be piped. Exit codes: `0` all documents extracted, `1` at least
 one failed, `2` usage error. `docshape --help` lists every option.
 
-The screenshot is real CLI output, but the `extract` run used a local mock
-server with canned replies (the second reply has a wrong total on purpose),
-not a model.
+The screenshot is a real run on `claude-haiku-5-5`: the two documents cost
+about a quarter of a cent together.
 
 ## Providers
 
@@ -256,15 +255,11 @@ Default effort, run on 2026-12-08. Full reports:
 [Sonnet 5.5](eval/results/2026-12-08-claude-sonnet-5-5.json),
 [Haiku 5.5](eval/results/2026-12-08-claude-haiku-5-5.json).
 
-| Model                | Valid | All fields correct |  Field accuracy | Repairs | Cost (13 docs) | Median time |
-| -------------------- | ----: | -----------------: | --------------: | ------: | -------------: | ----------: |
-| `claude-opus-5-5`    | 13/13 |              12/13 | 99.8% (594/595) |       0 |          $0.46 |       5.9 s |
-| `claude-sonnet-5-5`  | 12/13 |              12/13 | 90.6% (539/595) |       2 |          $0.29 |       3.8 s |
-| `claude-haiku-5-5`\* | 13/13 |              11/13 | 99.5% (592/595) |       0 |         $0.016 |       5.1 s |
-
-\* Haiku's run on the current version was cut short (the API account ran
-out of credit); this row is the run just before three eval invoices got
-valid IBAN check digits, with the same prompt and schemas otherwise.
+| Model               | Valid | All fields correct |  Field accuracy | Repairs | Cost (13 docs) | Median time |
+| ------------------- | ----: | -----------------: | --------------: | ------: | -------------: | ----------: |
+| `claude-opus-5-5`   | 13/13 |              12/13 | 99.8% (594/595) |       0 |          $0.46 |       5.9 s |
+| `claude-sonnet-5-5` | 12/13 |              12/13 | 90.6% (539/595) |       2 |          $0.29 |       3.8 s |
+| `claude-haiku-5-5`  | 13/13 |              11/13 | 99.5% (592/595) |       0 |         $0.016 |       5.5 s |
 
 What went wrong:
 

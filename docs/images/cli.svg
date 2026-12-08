@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="424" viewBox="0 0 1060 424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
-<rect width="1060" height="424" rx="10" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="722" viewBox="0 0 1130 722" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<rect width="1130" height="722" rx="10" fill="#0d1117"/>
 <circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
-<text x="530" y="23" fill="#8b949e" font-size="12" text-anchor="middle">real CLI output; the extract run used a local mock server with canned replies, not a model</text>
+<text x="565" y="23" fill="#8b949e" font-size="12" text-anchor="middle">real run on claude-haiku-5-5, 2026-12-08</text>
 <text x="20" y="52" fill="#e6edf3" xml:space="preserve"><tspan fill="#7ee787">$ </tspan>npx docshape schemas</text>
 <text x="20" y="74" fill="#c9d1d9" xml:space="preserve">invoice          Generic European invoice or credit note</text>
 <text x="20" y="96" fill="#c9d1d9" xml:space="preserve">italian-invoice  Italian invoice (fattura): SDI code, codice fiscale, ritenuta, bollo, split payment</text>
@@ -9,13 +9,27 @@
 <text x="20" y="140" fill="#c9d1d9" xml:space="preserve">receipt          Till receipt (scontrino)</text>
 <text x="20" y="162" fill="#c9d1d9" xml:space="preserve">quote            Quote / estimate (preventivo)</text>
 <text x="20" y="184" fill="#c9d1d9" xml:space="preserve"></text>
-<text x="20" y="206" fill="#e6edf3" xml:space="preserve"><tspan fill="#7ee787">$ </tspan>npx docshape extract invoice-it-professional.pdf invoice-it-basic.pdf -s italian-invoice \</text>
-<text x="20" y="228" fill="#e6edf3" xml:space="preserve">    -p openai --base-url http://localhost:8787/v1 -m mock-model -o out.json</text>
-<text x="20" y="250" fill="#7ee787" xml:space="preserve">✔ invoice-it-professional.pdf · mock-model · 1 attempt · 2,403 in / 610 out tokens · 0.0s</text>
-<text x="20" y="272" fill="#ff7b72" xml:space="preserve">✖ invoice-it-basic.pdf: VALIDATION_FAILED: The output did not match the schema after 2 attempt(s):</text>
-<text x="20" y="294" fill="#ff7b72" xml:space="preserve">✖ net + vat = 3489.2, but totals.gross is 3499.2.</text>
-<text x="20" y="316" fill="#ff7b72" xml:space="preserve">  → at totals.gross</text>
-<text x="20" y="338" fill="#c9d1d9" xml:space="preserve">Last output:</text>
-<text x="20" y="360" fill="#8b949e" xml:space="preserve">{</text>
-<text x="20" y="382" fill="#8b949e" xml:space="preserve">  …</text>
+<text x="20" y="206" fill="#e6edf3" xml:space="preserve"><tspan fill="#7ee787">$ </tspan>npx docshape extract eval/documents/invoice-it-professional.pdf -s italian-invoice \</text>
+<text x="20" y="228" fill="#e6edf3" xml:space="preserve">    -m claude-haiku-5-5 -o invoice.json</text>
+<text x="20" y="250" fill="#7ee787" xml:space="preserve">✔ eval/documents/invoice-it-professional.pdf · claude-haiku-5-5 · 1 attempt · 6,728 in / 1,966 out tokens · ~$0.0017 · 7.8s</text>
+<text x="20" y="272" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="20" y="294" fill="#e6edf3" xml:space="preserve"><tspan fill="#7ee787">$ </tspan>npx docshape extract eval/documents/receipt-photo.jpg -s receipt -m claude-haiku-5-5</text>
+<text x="20" y="316" fill="#7ee787" xml:space="preserve">✔ eval/documents/receipt-photo.jpg · claude-haiku-5-5 · 1 attempt · 2,620 in / 796 out tokens · ~$0.0007 · 4.7s</text>
+<text x="20" y="338" fill="#a5d6ff" xml:space="preserve">{</text>
+<text x="20" y="360" fill="#a5d6ff" xml:space="preserve">  "merchant": {</text>
+<text x="20" y="382" fill="#a5d6ff" xml:space="preserve">    "name": "BAR PASTICCERIA AURORA",</text>
+<text x="20" y="404" fill="#a5d6ff" xml:space="preserve">    "vatId": "IT06984320173",</text>
+<text x="20" y="426" fill="#a5d6ff" xml:space="preserve">    "address": "Via Roma 7, 10121 Torino"</text>
+<text x="20" y="448" fill="#a5d6ff" xml:space="preserve">  },</text>
+<text x="20" y="470" fill="#a5d6ff" xml:space="preserve">  "date": "2026-12-05",</text>
+<text x="20" y="492" fill="#a5d6ff" xml:space="preserve">  "time": "08:42",</text>
+<text x="20" y="514" fill="#a5d6ff" xml:space="preserve">  "receiptNumber": "0047-0213",</text>
+<text x="20" y="536" fill="#a5d6ff" xml:space="preserve">  "currency": "EUR",</text>
+<text x="20" y="558" fill="#a5d6ff" xml:space="preserve">  "items": [</text>
+<text x="20" y="580" fill="#a5d6ff" xml:space="preserve">    {</text>
+<text x="20" y="602" fill="#a5d6ff" xml:space="preserve">      "description": "Cappuccino",</text>
+<text x="20" y="624" fill="#a5d6ff" xml:space="preserve">      "quantity": 2,</text>
+<text x="20" y="646" fill="#a5d6ff" xml:space="preserve">      "amount": 3.4</text>
+<text x="20" y="668" fill="#a5d6ff" xml:space="preserve">    },</text>
+<text x="20" y="690" fill="#a5d6ff" xml:space="preserve">  …</text>
 </svg>
