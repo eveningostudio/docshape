@@ -67,13 +67,35 @@ const invalidJsonIssue = (message: string): z.core.$ZodIssue => ({
 type Validation<T> =
   { ok: true; data: T } | { ok: false; attempt: FailedAttempt };
 
+/**
+ * Parses the model's answer. Without structured outputs a model may wrap the
+ * JSON in a code fence or a sentence, so the fenced block, or the outermost
+ * braces, are tried after the whole text.
+ */
+function parseJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(text)?.[1];
+    const start = text.indexOf('{');
+    const end = text.lastIndexOf('}');
+    const candidate =
+      fenced ?? (start >= 0 && end > start ? text.slice(start, end + 1) : '');
+    try {
+      return JSON.parse(candidate);
+    } catch {
+      throw error;
+    }
+  }
+}
+
 async function validate<S extends z.ZodType>(
   schema: S,
   text: string,
 ): Promise<Validation<z.output<S>>> {
   let json: unknown;
   try {
-    json = JSON.parse(text);
+    json = parseJson(text);
   } catch (error) {
     return {
       ok: false,

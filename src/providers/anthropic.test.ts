@@ -197,6 +197,71 @@ describe('anthropic provider', () => {
     }
   });
 
+  test('sends the schema in the prompt when the API finds it too complex, and remembers', async () => {
+    const tooComplex = {
+      status: 400,
+      body: {
+        type: 'error',
+        error: {
+          type: 'invalid_request_error',
+          message:
+            'The compiled grammar is too large, which would cause performance issues.',
+        },
+      },
+    };
+    const { fetch, requests } = scriptedFetch([
+      tooComplex,
+      { body: message() },
+      { body: message() },
+    ]);
+    const provider = anthropic({ client: clientWith(fetch), effort: 'low' });
+    const first = await extract(pdf, schema, { provider });
+    await extract(pdf, schema, { provider });
+
+    expect(first.data).toEqual({ number: 'F-1', total: 10 });
+    expect(requests).toHaveLength(3);
+    expect(requests[0]?.body['output_config']).toHaveProperty('format');
+    for (const { body } of requests.slice(1)) {
+      expect(body['output_config']).toEqual({ effort: 'low' });
+      expect(body['system']).toContain('<schema>');
+      expect(body['system']).toContain('"total"');
+    }
+  });
+
+  test('structuredOutputs: never omits the format; always does not fall back', async () => {
+    const { fetch, requests } = scriptedFetch([
+      { body: message() },
+      {
+        status: 400,
+        body: {
+          type: 'error',
+          error: {
+            type: 'invalid_request_error',
+            message:
+              'Schemas contains too many parameters with union types (29 parameters).',
+          },
+        },
+      },
+    ]);
+    await extract(pdf, schema, {
+      provider: anthropic({
+        client: clientWith(fetch),
+        structuredOutputs: 'never',
+      }),
+    });
+    expect(requests[0]?.body).not.toHaveProperty('output_config');
+    expect(requests[0]?.body['system']).toContain('<schema>');
+
+    const error = await extract(pdf, schema, {
+      provider: anthropic({
+        client: clientWith(fetch),
+        structuredOutputs: 'always',
+      }),
+    }).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(ProviderError);
+    expect(requests).toHaveLength(2);
+  });
+
   test('maps refusals with their category', async () => {
     const refused = message({
       content: [],

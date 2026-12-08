@@ -75,6 +75,15 @@ describe('extract', () => {
     expect(provider.calls[0]?.feedback[1]).toMatch(/not valid JSON/);
   });
 
+  test('accepts JSON wrapped in a code fence or a sentence', async () => {
+    const provider = fakeProvider([
+      { text: 'Here it is:\n```json\n{"number":"A","total":1}\n```' },
+      { text: 'Result: {"number":"B","total":2} done.' },
+    ]);
+    expect((await extract(pdf, schema, { provider })).data.number).toBe('A');
+    expect((await extract(pdf, schema, { provider })).data.number).toBe('B');
+  });
+
   test('throws ValidationFailedError with every attempt after the last repair', async () => {
     const provider = fakeProvider([
       { json: { number: 'A', total: 0 } },

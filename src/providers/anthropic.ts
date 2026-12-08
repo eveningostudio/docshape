@@ -39,6 +39,17 @@ export interface AnthropicProviderOptions {
   client?: AnthropicClientLike;
   /** Used only when `client` is not given; defaults to the `ANTHROPIC_API_KEY` env var. */
   apiKey?: string;
+  /**
+   * Constrain the answer to the schema with structured outputs.
+   * - `auto` (default): use them, and when the API rejects the schema as too complex
+   *   (it allows at most 16 nullable or union fields), send the JSON Schema in the
+   *   prompt instead. The provider remembers this per schema.
+   * - `always`: never fall back; a too-complex schema is a `PROVIDER_ERROR`.
+   * - `never`: always send the schema in the prompt.
+   *
+   * Zod validation and the repair turn apply in every mode.
+   */
+  structuredOutputs?: 'auto' | 'always' | 'never';
 }
 
 export const DEFAULT_ANTHROPIC_MODEL = 'claude-opus-5-5';
@@ -122,6 +133,22 @@ function documentBlock(document: DocumentInput): BetaContentBlockParam {
   }
 }
 
+/** The API's 400 for schemas whose grammar is too costly to compile. */
+function isSchemaTooComplex(error: unknown): boolean {
+  if (!(error instanceof Error) || !('status' in error) || error.status !== 400)
+    return false;
+  return /grammar is too large|too many parameters with union types|schema is too complex/i.test(
+    error.message,
+  );
+}
+
+function schemaInPrompt(schema: Record<string, unknown>): string {
+  return `Reply with only a JSON object that matches this JSON Schema, with no text before or after it:
+<schema>
+${JSON.stringify(schema)}
+</schema>`;
+}
+
 function toProviderError(error: unknown): Error {
   if (error instanceof Anthropic.APIUserAbortError)
     return new AbortedError('Extraction aborted.', { cause: error });
@@ -176,6 +203,9 @@ export function anthropic(options: AnthropicProviderOptions = {}): Provider {
   const model = options.model ?? DEFAULT_ANTHROPIC_MODEL;
   const useFallbacks =
     (options.fallbacks ?? true) && FALLBACK_MODELS.has(model);
+  const mode = options.structuredOutputs ?? 'auto';
+  // Schemas the API has rejected as too complex for structured outputs.
+  const tooComplex = new WeakSet<object>();
   let client = options.client;
   const getClient = (): AnthropicClientLike => {
     client ??= new Anthropic(
@@ -200,6 +230,42 @@ export function anthropic(options: AnthropicProviderOptions = {}): Provider {
         },
       ];
       let pendingAssistant: BetaMessageParam | undefined;
+      let constrained =
+        mode === 'always' || (mode === 'auto' && !tooComplex.has(init.schema));
+
+      const create = () =>
+        getClient().beta.messages.create(
+          {
+            model,
+            max_tokens: options.maxTokens ?? 16_000,
+            system: constrained
+              ? init.system
+              : `${init.system}\n\n${schemaInPrompt(format.schema)}`,
+            messages,
+            ...(constrained || options.effort
+              ? {
+                  output_config: {
+                    ...(constrained
+                      ? {
+                          format: {
+                            type: 'json_schema' as const,
+                            schema: format.schema,
+                          },
+                        }
+                      : {}),
+                    ...(options.effort ? { effort: options.effort } : {}),
+                  },
+                }
+              : {}),
+            ...(useFallbacks
+              ? {
+                  betas: ['server-side-fallback-2026-07-01'],
+                  fallbacks: 'default' as const,
+                }
+              : {}),
+          },
+          { signal: init.signal },
+        );
 
       return {
         async send(feedback?: string): Promise<ProviderTurn> {
@@ -210,25 +276,19 @@ export function anthropic(options: AnthropicProviderOptions = {}): Provider {
           }
           let response;
           try {
-            response = await getClient().beta.messages.create(
-              {
-                model,
-                max_tokens: options.maxTokens ?? 16_000,
-                system: init.system,
-                messages,
-                output_config: {
-                  format: { type: 'json_schema', schema: format.schema },
-                  ...(options.effort ? { effort: options.effort } : {}),
-                },
-                ...(useFallbacks
-                  ? {
-                      betas: ['server-side-fallback-2026-07-01'],
-                      fallbacks: 'default' as const,
-                    }
-                  : {}),
-              },
-              { signal: init.signal },
-            );
+            try {
+              response = await create();
+            } catch (error) {
+              if (!(
+                constrained &&
+                mode === 'auto' &&
+                isSchemaTooComplex(error)
+              ))
+                throw error;
+              tooComplex.add(init.schema);
+              constrained = false;
+              response = await create();
+            }
           } catch (error) {
             throw toProviderError(error);
           }
