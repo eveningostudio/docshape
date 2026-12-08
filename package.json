@@ -1,6 +1,6 @@
 {
   "name": "docshape",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Turn invoices, delivery notes, receipts and quotes (PDF or image) into typed data validated by a Zod schema, using an LLM. Library and CLI.",
   "keywords": [
     "zod",
