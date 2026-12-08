@@ -1,0 +1,14 @@
+{
+  "merchant": { "name": "Bar Centrale", "vatId": null, "address": "Via Roma 1, Milano" },
+  "date": "2026-12-01",
+  "time": "08:15",
+  "receiptNumber": null,
+  "currency": "EUR",
+  "items": [
+    { "description": "Caffe", "quantity": 2, "amount": 2.4 },
+    { "description": "Cornetto", "quantity": null, "amount": 1.5 }
+  ],
+  "total": 3.9,
+  "vatTotal": null,
+  "paymentMethod": "card"
+}

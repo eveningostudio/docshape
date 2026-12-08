@@ -1,0 +1,6 @@
+{
+  "cases": [
+    { "id": "receipt-a", "file": "documents/receipt-a.txt", "schema": "receipt", "expected": "expected/receipt-a.json" },
+    { "id": "receipt-b", "file": "documents/receipt-b.txt", "schema": "receipt", "expected": "expected/receipt-b.json" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "merchant": { "name": "Edicola", "vatId": null, "address": null },
+  "date": "2026-12-02",
+  "time": null,
+  "receiptNumber": null,
+  "currency": "EUR",
+  "items": [{ "description": "Giornale", "quantity": null, "amount": 2 }],
+  "total": 2,
+  "vatTotal": null,
+  "paymentMethod": null
+}
