@@ -7,7 +7,7 @@
   "seller": {
     "name": "Giulia Neri",
     "vatId": "IT07312880938",
-    "taxCode": "NREGLI92M45L219U",
+    "taxCode": "NREGLI92M45L219E",
     "address": {
       "street": "Via dei Mille 21",
       "postalCode": "10123",
@@ -66,7 +66,7 @@
   },
   "payment": {
     "method": "Bonifico bancario",
-    "iban": "IT29P0306909606100000012345",
+    "iban": "IT67P0306909606000000012345",
     "terms": null
   },
   "notes": "Imposta di bollo assolta sull'originale per importi superiori a 77,47 euro.",

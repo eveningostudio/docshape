@@ -118,14 +118,14 @@ export const parties = {
   comune: {
     name: 'Comune di Lago Verde',
     vatId: 'IT08843120752',
-    taxCode: '80012340752',
+    taxCode: '80012340750',
     address: it('Piazza del Municipio 1', '73100', 'Lecce', 'LE'),
     email: null,
   },
   neri: {
     name: 'Giulia Neri',
     vatId: 'IT07312880938',
-    taxCode: 'NREGLI92M45L219U',
+    taxCode: 'NREGLI92M45L219E',
     address: it('Via dei Mille 21', '10123', 'Torino', 'TO'),
     email: 'giulia@nerigrafica.example',
   },
@@ -307,7 +307,7 @@ function invoiceItProfessional(): EvalCase {
       },
       payment: {
         method: 'Bonifico bancario',
-        iban: 'IT42L1234512345123456789012',
+        iban: 'IT98Z1234512345123456789012',
         terms: null,
       },
       notes: null,
@@ -347,7 +347,7 @@ function invoiceItSplitPayment(): EvalCase {
       totals: { ...base.totals, amountDue: base.totals.net },
       payment: {
         method: 'Bonifico bancario',
-        iban: 'IT84S0542811101000000654321',
+        iban: 'IT24D0542811101000000654321',
         terms: null,
       },
       notes: 'Scissione dei pagamenti - art. 17-ter DPR 633/72',
@@ -386,7 +386,7 @@ function invoiceItForfettario(): EvalCase {
       totals: { ...base.totals, amountDue: round2(base.totals.gross + 2) },
       payment: {
         method: 'Bonifico bancario',
-        iban: 'IT29P0306909606100000012345',
+        iban: 'IT67P0306909606000000012345',
         terms: null,
       },
       notes:

@@ -20,7 +20,7 @@
   "buyer": {
     "name": "Comune di Lago Verde",
     "vatId": "IT08843120752",
-    "taxCode": "80012340752",
+    "taxCode": "80012340750",
     "address": {
       "street": "Piazza del Municipio 1",
       "postalCode": "73100",
@@ -81,7 +81,7 @@
   },
   "payment": {
     "method": "Bonifico bancario",
-    "iban": "IT84S0542811101000000654321",
+    "iban": "IT24D0542811101000000654321",
     "terms": null
   },
   "notes": "Scissione dei pagamenti - art. 17-ter DPR 633/72",
