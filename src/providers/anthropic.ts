@@ -15,8 +15,13 @@ import type {
   Usage,
 } from '../types.js';
 
-/** The part of the SDK client docshape uses: lets you pass a Bedrock or Vertex client too. */
-export type AnthropicClientLike = Pick<Anthropic, 'beta'>;
+/**
+ * The only part of the SDK client docshape calls. Narrow on purpose, so the
+ * Bedrock (`AnthropicBedrockMantle`) and Vertex (`AnthropicVertex`) clients fit too.
+ */
+export interface AnthropicClientLike {
+  beta: { messages: Pick<Anthropic['beta']['messages'], 'create'> };
+}
 
 export interface AnthropicProviderOptions {
   /** Defaults to `claude-opus-5-5`. `claude-haiku-5-5` is far cheaper for simple documents. */

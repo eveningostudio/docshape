@@ -1,9 +1,15 @@
 import * as z from 'zod';
 import Anthropic from '@anthropic-ai/sdk';
-import { describe, expect, test } from 'vitest';
+import { AnthropicBedrockMantle } from '@anthropic-ai/bedrock-sdk';
+import { AnthropicVertex } from '@anthropic-ai/vertex-sdk';
+import { describe, expect, expectTypeOf, test } from 'vitest';
 import { extract } from '../extract.js';
 import { AbortedError, ProviderError, RefusedError } from '../errors.js';
-import { anthropic, estimateAnthropicCostUsd } from './anthropic.js';
+import {
+  anthropic,
+  estimateAnthropicCostUsd,
+  type AnthropicClientLike,
+} from './anthropic.js';
 
 const schema = z.object({ number: z.string(), total: z.number().positive() });
 const pdf = {
@@ -322,5 +328,13 @@ describe('estimateAnthropicCostUsd', () => {
   });
   test('returns undefined for unknown models', () => {
     expect(estimateAnthropicCostUsd(usage, 'claude-unknown')).toBeUndefined();
+  });
+});
+
+describe('AnthropicClientLike', () => {
+  test('accepts the Bedrock and Vertex clients (EU regions)', () => {
+    expectTypeOf<AnthropicBedrockMantle>().toExtend<AnthropicClientLike>();
+    expectTypeOf<AnthropicVertex>().toExtend<AnthropicClientLike>();
+    expectTypeOf<Anthropic>().toExtend<AnthropicClientLike>();
   });
 });
