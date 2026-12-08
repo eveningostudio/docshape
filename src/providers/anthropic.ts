@@ -120,6 +120,13 @@ function documentBlock(document: DocumentInput): BetaContentBlockParam {
 function toProviderError(error: unknown): Error {
   if (error instanceof Anthropic.APIUserAbortError)
     return new AbortedError('Extraction aborted.', { cause: error });
+  if (error instanceof Anthropic.CredentialsError) {
+    return new ProviderError(
+      'anthropic',
+      'No Claude API credentials found. Set ANTHROPIC_API_KEY in the environment or in a .env file.',
+      { retryable: false, cause: error },
+    );
+  }
   if (error instanceof Anthropic.APIConnectionError) {
     return new ProviderError(
       'anthropic',

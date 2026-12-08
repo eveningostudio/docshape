@@ -267,6 +267,18 @@ describe('anthropic provider', () => {
     },
   );
 
+  test('explains missing credentials', async () => {
+    const saved = process.env['ANTHROPIC_API_KEY'];
+    delete process.env['ANTHROPIC_API_KEY'];
+    try {
+      await expect(
+        extract(pdf, schema, { provider: anthropic() }),
+      ).rejects.toThrow(/Set ANTHROPIC_API_KEY/);
+    } finally {
+      if (saved !== undefined) process.env['ANTHROPIC_API_KEY'] = saved;
+    }
+  });
+
   test('maps network failures and aborts', async () => {
     const failing = async (): Promise<Response> => {
       throw new TypeError('fetch failed');
