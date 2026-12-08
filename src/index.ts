@@ -32,3 +32,4 @@ export type {
   SessionInit,
   Usage,
 } from './types.js';
+export * from './schemas/index.js';
