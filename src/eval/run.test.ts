@@ -69,11 +69,14 @@ describe('runEval', () => {
       ]),
     ).toEqual([
       [false, 'VALIDATION_FAILED', 2, 15],
-      [false, 'REFUSED', 1, undefined],
+      [false, 'REFUSED', 1, 0],
     ]);
+    expect(report.cases[1]?.errorMessage).toMatch(/declined/);
+    // The refused document's 13 fields count as missed: 15 of 16 + 13.
+    expect(report.summary.fieldAccuracy).toBeCloseTo(15 / 29, 6);
     expect(report.summary.totalCostUsd).toBeUndefined();
     expect(formatReport(report)).toContain(
-      '| receipt-b | receipt | REFUSED | - | 1 | n/a |',
+      '| receipt-b | receipt | REFUSED | 0/13 | 1 | n/a |',
     );
   });
 

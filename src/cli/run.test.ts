@@ -187,7 +187,7 @@ describe('docshape CLI', () => {
 
     const one = cli([{ refuse: true }]);
     await one.run('eval', 'test/fixtures/eval', '--only', 'receipt-b');
-    expect(one.stderr()).toContain('✖ receipt-b (REFUSED)');
+    expect(one.stderr()).toContain('✖ receipt-b 0/13 fields (REFUSED)');
   });
 
   test.each([

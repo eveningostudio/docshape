@@ -39,6 +39,8 @@ export interface EvalCaseResult {
   /** Field comparison with the ground truth; also computed for the last output of a validation failure. */
   readonly score: FieldScore | undefined;
   readonly errorCode: string | undefined;
+  /** The error message, for failed documents. */
+  readonly errorMessage?: string | undefined;
   readonly attempts: number;
   readonly usage: Usage;
   readonly costUsd: number | undefined;
@@ -150,10 +152,10 @@ export async function runEval(
           id: testCase.id,
           schema: testCase.schema,
           ok: false,
-          score: validation
-            ? scoreFields(expected, validation.lastOutput)
-            : undefined,
+          // A document that failed without output still counts all its fields as missed.
+          score: scoreFields(expected, validation?.lastOutput),
           errorCode: error.code,
+          errorMessage: error.message,
           attempts: validation ? validation.attempts.length : 1,
           usage,
           costUsd: options.provider.estimateCostUsd?.(
