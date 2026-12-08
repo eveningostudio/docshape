@@ -8,7 +8,6 @@ import {
   invoiceObject,
   checkTotals,
   isValidIban,
-  isValidPartitaIva,
   italianInvoiceSchema,
   quoteSchema,
   receiptSchema,
@@ -41,7 +40,7 @@ const invoice = (): ItalianInvoice => ({
   },
   buyer: {
     ...party('Bianchi SpA', '12345678903'),
-    taxCode: 'BNCMRA80A01F205X',
+    taxCode: 'BNCMRA80A01F205D',
   },
   lines: [
     {
@@ -140,12 +139,71 @@ describe('italianInvoiceSchema', () => {
     ]);
   });
 
-  test('checks codice fiscale format', () => {
+  test('checks the codice fiscale check letter', () => {
     const value = invoice();
-    value.buyer.taxCode = 'BNCMRA80A01';
+    value.buyer.taxCode = 'BNCMRA80A01F205X';
     expect(messages(italianInvoiceSchema.safeParse(value))).toEqual([
-      'buyer.taxCode: BNCMRA80A01 is not a valid codice fiscale format.',
+      'buyer.taxCode: BNCMRA80A01F205X is not a valid codice fiscale (16 characters with a matching check letter, or 11 digits). Re-read each character.',
     ]);
+    value.buyer.taxCode = 'BNCMRA80A01';
+    expect(messages(italianInvoiceSchema.safeParse(value))).toHaveLength(1);
+  });
+
+  test('accepts a numeric codice fiscale only with a valid check digit', () => {
+    const value = invoice();
+    value.buyer.taxCode = '80012340750';
+    expect(italianInvoiceSchema.safeParse(value).success).toBe(true);
+    value.buyer.taxCode = '80012340752';
+    expect(messages(italianInvoiceSchema.safeParse(value))[0]).toMatch(
+      /^buyer.taxCode: 80012340752 is not a valid codice fiscale/,
+    );
+  });
+
+  test('tolerates spaces and lowercase in identifiers', () => {
+    const value = invoice();
+    value.seller.vatId = 'it 01234567897';
+    value.buyer.taxCode = 'bncmra 80a01 f205d';
+    value.payment!.iban = 'IT60 X054 2811 1010 0000 0123 456';
+    expect(messages(italianInvoiceSchema.safeParse(value))).toEqual([]);
+  });
+
+  test('checks the CIN letter of an Italian IBAN', () => {
+    const value = invoice();
+    // Check digits are right, the CIN letter is not: only the Italian check sees it.
+    value.payment!.iban = 'IT42L1234512345123456789012';
+    expect(messages(italianInvoiceSchema.safeParse(value))).toEqual([
+      'payment.iban: IT42L1234512345123456789012 is not a valid Italian IBAN (27 characters, and the CIN letter after the check digits must match the rest). Re-read every character.',
+    ]);
+  });
+
+  test('reports a wrong IBAN check digit once', () => {
+    const value = invoice();
+    value.payment!.iban = 'IT61X0542811101000000123456';
+    expect(messages(italianInvoiceSchema.safeParse(value))).toEqual([
+      'payment.iban: IBAN check digits do not match: re-read every character from the document.',
+    ]);
+  });
+
+  test('leaves foreign IBANs to the generic check', () => {
+    const value = invoice();
+    value.payment!.iban = 'DE89370400440532013000';
+    expect(italianInvoiceSchema.safeParse(value).success).toBe(true);
+  });
+
+  test('checks the CAP of Italian addresses only', () => {
+    const value = invoice();
+    value.seller.address!.postalCode = '2012';
+    expect(messages(italianInvoiceSchema.safeParse(value))).toEqual([
+      'seller.address.postalCode: 2012 is not an Italian CAP: it must be 5 digits.',
+    ]);
+    value.seller.address!.postalCode = '20121';
+    value.buyer = {
+      ...value.buyer,
+      ...party('Ltd', null, 'GB'),
+      taxCode: null,
+    };
+    value.buyer.address!.postalCode = 'SW1A 1AA';
+    expect(italianInvoiceSchema.safeParse(value).success).toBe(true);
   });
 
   test('checks amount due against withholding tax, split payment and stamp duty', () => {
@@ -178,21 +236,6 @@ describe('italianInvoiceSchema', () => {
 });
 
 const round = (n: number): number => Math.round(n * 100) / 100;
-
-describe('isValidPartitaIva', () => {
-  test.each(['01234567897', '12345678903', 'IT02794150967', 'it08843120752'])(
-    'accepts %s',
-    (value) => {
-      expect(isValidPartitaIva(value)).toBe(true);
-    },
-  );
-  test.each(['01234567890', '1234567890', 'IT0123456789A', ''])(
-    'rejects %s',
-    (value) => {
-      expect(isValidPartitaIva(value)).toBe(false);
-    },
-  );
-});
 
 describe('isValidIban', () => {
   test('accepts valid IBANs, with or without spaces', () => {

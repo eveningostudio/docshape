@@ -100,5 +100,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "zod-italia": "^0.1.0"
   }
 }

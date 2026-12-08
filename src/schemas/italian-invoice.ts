@@ -1,19 +1,19 @@
 import * as z from 'zod';
-import { checkTotals, partySchema, round2, tolerance } from './common.js';
+import { isCap, isCodiceFiscale, isIban, isPartitaIva } from 'zod-italia';
+import {
+  checkTotals,
+  isValidIban,
+  partySchema,
+  round2,
+  tolerance,
+} from './common.js';
 import { invoiceObject } from './invoice.js';
 
-/** Partita IVA check digit (Luhn-like algorithm on 11 digits). */
-export function isValidPartitaIva(value: string): boolean {
-  const digits = value.replace(/^IT/i, '');
-  if (!/^\d{11}$/.test(digits)) return false;
-  let total = 0;
-  for (let i = 0; i < 10; i++) {
-    const digit = Number(digits[i]);
-    if (i % 2 === 0) total += digit;
-    else total += digit * 2 > 9 ? digit * 2 - 9 : digit * 2;
-  }
-  return (10 - (total % 10)) % 10 === Number(digits[10]);
-}
+// zod-italia expects the canonical form (uppercase, no spaces). The model is
+// asked for that already; normalizing here means a stray space or a lowercase
+// letter doesn't cost a repair turn.
+const canonical = (value: string): string =>
+  value.replace(/\s/g, '').toUpperCase();
 
 const italianPartySchema = partySchema.extend({
   taxCode: z
@@ -63,11 +63,11 @@ export const italianInvoiceObject = invoiceObject.extend({
     ),
 });
 
-const TAX_CODE = /^([A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]|\d{11})$/;
-
 /**
  * Italian invoice (fattura): the generic invoice plus fields required by Italian
- * e-invoicing, and checks on partita IVA, codice fiscale and amount due.
+ * e-invoicing. Partita IVA, codice fiscale, Italian IBAN and CAP are checked
+ * with zod-italia; the amount due is checked against withholding tax, split
+ * payment and stamp duty.
  */
 export const italianInvoiceSchema = italianInvoiceObject.superRefine(
   (invoice, ctx) => {
@@ -75,23 +75,56 @@ export const italianInvoiceSchema = italianInvoiceObject.superRefine(
 
     for (const role of ['seller', 'buyer'] as const) {
       const { vatId, taxCode, address } = invoice[role];
+      const vat = vatId === null ? null : canonical(vatId);
       const italian =
-        address?.country === 'IT' ||
-        vatId?.toUpperCase().startsWith('IT') === true;
-      if (italian && vatId !== null && !isValidPartitaIva(vatId)) {
+        address?.country === 'IT' || vat?.startsWith('IT') === true;
+
+      if (italian && vat !== null && !isPartitaIva(vat.replace(/^IT/, ''))) {
         ctx.addIssue({
           code: 'custom',
           path: [role, 'vatId'],
           message: `${vatId} is not a valid partita IVA (wrong check digit or length). Re-read each digit.`,
         });
       }
-      if (taxCode !== null && !TAX_CODE.test(taxCode.toUpperCase())) {
+      if (
+        taxCode !== null &&
+        !isCodiceFiscale(canonical(taxCode), { allowNumeric: true })
+      ) {
         ctx.addIssue({
           code: 'custom',
           path: [role, 'taxCode'],
-          message: `${taxCode} is not a valid codice fiscale format.`,
+          message: `${taxCode} is not a valid codice fiscale (16 characters with a matching check letter, or 11 digits). Re-read each character.`,
         });
       }
+      if (
+        address?.country === 'IT' &&
+        address.postalCode !== null &&
+        !isCap(address.postalCode.trim())
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [role, 'address', 'postalCode'],
+          message: `${address.postalCode} is not an Italian CAP: it must be 5 digits.`,
+        });
+      }
+    }
+
+    // invoiceObject already checks the IBAN check digits for every country.
+    // An Italian IBAN also has a fixed length and a CIN check letter, which
+    // catch misreads the check digits let through. Only report it when the
+    // check digits pass, so one misread doesn't produce two issues.
+    const iban = invoice.payment?.iban;
+    if (
+      iban != null &&
+      isValidIban(iban) &&
+      canonical(iban).startsWith('IT') &&
+      !isIban(canonical(iban))
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['payment', 'iban'],
+        message: `${iban} is not a valid Italian IBAN (27 characters, and the CIN letter after the check digits must match the rest). Re-read every character.`,
+      });
     }
 
     const { totals, withholdingTax, stampDuty, splitPayment } = invoice;

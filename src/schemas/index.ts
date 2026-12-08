@@ -9,7 +9,6 @@ export { checkTotals, isValidIban, type TotalsShape } from './common.js';
 export { deliveryNoteSchema, type DeliveryNote } from './delivery-note.js';
 export { invoiceObject, invoiceSchema, type Invoice } from './invoice.js';
 export {
-  isValidPartitaIva,
   italianInvoiceObject,
   italianInvoiceSchema,
   type ItalianInvoice,
